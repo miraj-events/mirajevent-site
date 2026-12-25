@@ -242,12 +242,12 @@ def forms_definition():
 
 
 # ---------------------------------------------------------------- schema
-# Areas served (Tariq, Oct 28): one list feeds the schema and the visible footer line, so what Google reads in the
-# markup matches what people see on every page. Keep it in step with the Google Business Profile's service areas.
+# Areas served (Tariq, Oct 28): the cities Google reads in the schema. Keep the list in step with the Google Business
+# Profile's service areas. The footer named each city until Dec 25, when Tariq asked for the short line every page
+# now shows; the schema still carries the full list.
 AREA_CITIES_MI = ['Detroit', 'Sterling Heights', 'Troy', 'Rochester Hills', 'Bloomfield Hills', 'Novi',
                   'Farmington Hills', 'Dearborn', 'Ann Arbor']
-AREA_LINE = ('Serving %s and %s across Oakland, Macomb, Wayne and Washtenaw counties, plus Toledo and Chicago.'
-             % (', '.join(AREA_CITIES_MI[:-1]), AREA_CITIES_MI[-1]))
+AREA_LINE = 'Serving Metro Detroit, Toledo and Chicago.'
 
 def org_schema():
     return {
@@ -428,7 +428,7 @@ def footer(page):
            '<a class="lockup" href="/" aria-label="Miraj Events home"><svg class="lk-logo" width="110" height="75" viewBox="0 0 2386 1632" role="img" aria-label="Miraj Events monogram">'
            '<use href="/assets/sprite.svg?v=%s#me-mark" width="2386" height="1632"/></svg><span class="lk-name">MIRAJ EVENTS</span></a>'
            '<p class="f3-tag tagline"><span>Vision Without Limits.</span> <span>Execution Without Compromise.</span></p>'  # tagline (Tariq, Dec 24)
-           '<p class="f3-area">%s</p>'  # areas served (Tariq, Oct 28)
+           '<p class="f3-area">%s</p>'  # areas served (Tariq, Oct 28; the short line, Dec 25)
          '</div>'
          '<nav class="f3-nav" aria-label="Footer"><div class="f3-row">%s</div><div class="f3-row f3-soc">%s</div></nav>'
          '<div class="f3-reach"><a href="tel:%s">%s</a><a href="mailto:%s">%s</a></div>'

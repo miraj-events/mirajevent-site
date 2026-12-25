@@ -1,13 +1,13 @@
 """Relaunch, December 2026: Home as the front door, a Weddings page, a Corporate & Galas page and one Contact page.
 
 The four pages are built from the design boards Tariq approved (tools/source/relaunch/*.dc.html, saved from the
-Design canvas as they stood on Dec 24, 2026). A board is a drawing: its forms have no wiring, its review carousel
-holds one review and its tradition picker holds one list. This module takes each board's layout, wording, photos and
-styles, and puts the live parts back in from the pages build.py has just generated:
+Design canvas as they stood on Dec 25, 2026). A board is a drawing: its forms have no wiring and its review carousel
+holds one review. This module takes each board's layout, wording, photos and styles, and puts the live parts back in
+from the pages build.py has just generated:
 
   - the inquiry form (form name, hidden source / click ID / landing page / Lead ID fields, the two steps, the POST
     that ends on /thank-you, where the Google Ads, GA4, OpenAI and Meta conversions fire);
-  - the Google reviews carousel (all six reviews) and the five tradition lists;
+  - the Google reviews carousel (all six reviews);
   - the header, the footer, the tags in <head> and the phone "Check availability" bar, all from build.py.
 
 Nothing here writes a tag or a conversion: those stay in build.py (head, conv_js) and tools/assets/site.js.
@@ -235,19 +235,6 @@ def _reviews(main, live_pages, name):
     return main
 
 
-def _weekend(main, live_home):
-    """The Weddings board draws the first tradition list. Put in the live picker and all five lists."""
-    live = live_home[live_home.index('<div class="weekend'):]
-    chips = re.search(r'<div class="chips".*?</div>', live, flags=re.S).group(0)
-    lists = re.findall(r'<ol class="wk".*?</ol>', live, flags=re.S)
-    assert len(lists) == 5
-    drawn_chips = re.search(r'<div aria-label="Choose a tradition" class="chips".*?</div>', main, flags=re.S).group(0)
-    drawn_list = re.search(r'<ol class="wk".*?</ol>', main, flags=re.S).group(0)
-    assert _norm(re.sub(r' aria-controls="wk-\d"', '', chips)) == _norm(drawn_chips), 'weddings: the tradition buttons changed'
-    assert _norm(lists[0]) == _norm(drawn_list), 'weddings: the first tradition list changed'
-    return main.replace(drawn_chips, chips).replace(drawn_list, '\n'.join(lists))
-
-
 def _contact_form(main, hidden_fields):
     """Contact is one short form (Tariq, Dec 24): what, who, email, phone, date, guests, how they heard, a note.
     Same form name and hidden fields as every inquiry form, so the lead, its Lead ID and the conversion work as before.
@@ -372,14 +359,9 @@ def apply(g):
     written = {}
     for name, (fname, path, view, title, desc) in PAGES.items():
         css, main = _board(name)
-        if name == 'home':
-            # the line under "Events by Miraj Events", as Tariq left it mid-edit on the board (Dec 24)
-            main = main.replace('<p class="lead">planning, or day-of coordination .</p>',
-                                '<p class="lead">Planning, or day-of coordination.</p>')
         if name == 'contact':
             main = _strip_block(main, '<div class="ct4-quick">', name)   # call / text / WhatsApp buttons: hidden on the board (form only)
             main = _strip_block(main, '<div class="ct7-pics">', name)    # the three-photo cover: hidden on the board since the ballroom cover
-            main = _strip_block(main, '<div style="box-sizing: border-box; display: flex; flex-direction: column; width: 120px; height: 120px;', name)  # a stray shape
             main = _contact_form(main, g['hidden_fields'])
         else:
             main = _short_form(main, live_form, name)
@@ -388,8 +370,6 @@ def apply(g):
                 assert main.count(drawn) == count, '%s: accessibility fix no longer matches the board: %s' % (name, drawn[:50])
                 main = main.replace(drawn, fixed)
         main = _reviews(main, live, name)
-        if name == 'weddings':
-            main = _weekend(main, live['index.html'])
         main = _photos(_links(main), name)
         assert 'type="button">Send' not in main
 

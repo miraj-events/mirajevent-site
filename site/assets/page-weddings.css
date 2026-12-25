@@ -477,23 +477,40 @@
 /* the strip's second photo, the two coordinators on headsets, at 16:10: both faces whole */
 .mk-root #main .photo-strip figure:nth-child(2) img{object-position:50% 20%}
 }
-/* ===== Phone only (Dec 24): the tradition picker as one swipeable row, the weekend's events two by two =====
-   His comment on the phone board: too long for a phone scroll, restructure it on the phone only. The five traditions
-   were five rows of buttons and the events a column of four. Set in the page at 5:56 pm and re-set by this session
-   (round 22) after a 390 px render: the row runs to the right edge of the screen and no further, so the page does not
-   scroll sideways; each event sits under a short gold rule, so a long name keeps to one line. Nothing here applies
-   on a desktop. */
+/* ===== Round 25 (Dec 25). The tradition picker is gone (Tariq: "looks messy and too much"); one line under
+   "What we specialize in" says what it said. On a phone the package cards are tighter, so more of the three show on
+   one screen, and the three ways to reach us sit on one even row (the address reads "Email us" there). The cover is
+   tightened the way Home's is, so the first photos under it show on arrival: smaller gaps and type, the two buttons
+   and the rating each on one row, the four press names on one row. The phone rules do not apply on a desktop. ===== */
+.mk-root #main .spec-lead{margin:8px 0 4px;max-width:none;font-size:18px;line-height:27px;color:var(--fg-2)}
+#inquire .wc-ways .wc-short{display:none}
+/* the numbers use the typeface's lining figures: in its old-style figures "10+" reads as "IO+" */
+.mk-root .proof .counter .num{font-variant-numeric:lining-nums}
 @media (max-width:600px){
-.mk-root #weekend.spec-wk{gap:12px}
-.mk-root #weekend.spec-wk .stack{gap:6px}
-.mk-root #weekend.spec-wk .h2{font-size:26px;line-height:1.12}
-.mk-root #weekend.spec-wk .lead{font-size:15px;line-height:1.45}
-.mk-root #weekend .chips{flex-wrap:nowrap;gap:8px;margin:0 -16px 16px 0;padding:0 16px 0 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
-.mk-root #weekend .chips::-webkit-scrollbar{display:none}
-.mk-root #weekend .chip{flex:none;white-space:nowrap;scroll-snap-align:start}
-.mk-root #weekend .wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
-.mk-root #weekend .wk li{min-width:0;margin:0;padding:12px 0 0;border-left:0;border-top:1px solid var(--gold)}
-.mk-root #weekend .wk li::before{left:0;top:-4px}
-.mk-root #weekend .wk strong{margin-top:2px;font-size:22px;line-height:1.12}
-.mk-root #weekend .wk-more{margin-top:10px}
+.mk-root #packages .pk3{gap:10px}
+.mk-root #packages .pk3 li{padding:18px 18px 20px;gap:7px}
+.mk-root #packages .pk3 .pk-ic{width:40px;height:40px}
+.mk-root #packages .pk3 .pk-ic svg{width:20px;height:20px}
+.mk-root #packages .pk3 h3{font-size:24px}
+.mk-root #packages .pk3 h3::after{margin-top:8px}
+.mk-root #packages .pk3 p.pk-key{font-size:20px;line-height:1.15}
+.mk-root #packages .pk3 p:not(.pk-key){font-size:15px;line-height:1.45}
+.mk-root #main .spec-lead{margin:6px 0 2px;font-size:15.5px;line-height:22px}
+.mk-root #inquire .wc-ways{flex-wrap:nowrap;justify-content:space-between;gap:0 10px;margin:2px 0 4px}
+.mk-root #inquire .wc-ways a{white-space:nowrap;font-size:14.5px}
+.mk-root #inquire .wc-ways .wc-long{display:none}
+.mk-root #inquire .wc-ways .wc-short{display:inline}
+.mk-root .hero.hero-people .hero-inner{padding-top:30px;padding-bottom:24px;gap:12px}
+.mk-root .hero-people .hp-centre::before{inset:10px}
+.mk-root .hero-people .hero-ey{gap:2px}
+.mk-root .hero-people .hero-ey .eyebrow,.mk-root .hero-people .hero-cities{font-size:10.5px;line-height:1.55}
+.mk-root .hero.hero-people h1{font-size:34px;line-height:1.04}
+.mk-root .hero.hero-people .lead{font-size:15.5px;line-height:1.45}
+.mk-root .hero.hero-people .actions{flex-wrap:nowrap;gap:10px}
+.mk-root .hero.hero-people .actions .btn{flex:1 1 auto;min-width:0;min-height:44px;padding:9px 12px;letter-spacing:1.6px;white-space:nowrap}
+.mk-root .hero.hero-people .rating{flex-direction:row;gap:10px;margin-top:2px}
+.mk-root .hero.hero-people .rating .stars{font-size:16px;letter-spacing:3px;margin-right:0}
+.mk-root .hero.hero-people .hero-press{margin-top:2px;padding-top:12px;gap:4px 16px}
+.mk-root .hero-people .hero-press .hp-logo{font-size:15px;line-height:1.4}
+.mk-root .hero-people .hp-x{display:none}
 }

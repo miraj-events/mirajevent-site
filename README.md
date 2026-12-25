@@ -32,7 +32,7 @@ python3 tools/build.py
 
 ### How the four relaunch pages are built
 
-Each of Home, Weddings, Corporate & Galas and Contact has a design board in `tools/source/relaunch/`. A board is a drawing: its form has no wiring, its review carousel holds one review. `tools/relaunch.py` takes the board's layout, wording, photos and styles and puts the live parts back in from the pages `build.py` generates: the inquiry form with its hidden tracking fields, the six-review carousel, the tradition lists, the header, the footer and every tag in the `<head>`. If a board's form or reviews no longer match the live ones, the build stops with a message instead of guessing.
+Each of Home, Weddings, Corporate & Galas and Contact has a design board in `tools/source/relaunch/`. A board is a drawing: its form has no wiring, its review carousel holds one review. `tools/relaunch.py` takes the board's layout, wording, photos and styles and puts the live parts back in from the pages `build.py` generates: the inquiry form with its hidden tracking fields, the six-review carousel, the header, the footer and every tag in the `<head>`. If a board's form or reviews no longer match the live ones, the build stops with a message instead of guessing.
 
 - Change wording, layout or a photo on a page: replace its `.dc.html` with the newer board, run `python3 tools/relaunch_images.py` if a photo or the layout changed (it needs the photo's JPEG in `photos/` and its upload id in `photos.json`), then `python3 tools/build.py`.
 - Change the menu, footer, tags, forms or tracking: `tools/build.py` and `tools/assets/site.js`, as before.

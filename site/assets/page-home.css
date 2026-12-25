@@ -433,3 +433,24 @@
 .mk-root .team-pair figure:nth-child(1) img{object-position:50% 20%}
 .mk-root .team-pair figure:nth-child(2) img{object-position:50% 75%}
 }
+/* ===== Round 25 (Dec 25): on a phone the first screen is tightened so the two photos under the words show without
+   scrolling (Tariq: "squeeze everything up for the phone version so we can see a couple pics on the landing that are
+   hidden below"). Smaller gaps and type, the rating on one row, the four press names on one row (Peerspace without
+   its "#2 in Detroit"), and no labels on the two rooms behind the words. Nothing here applies on a desktop. ===== */
+/* the numbers use the typeface's lining figures: in its old-style figures "10+" reads as "IO+" */
+.mk-root .proof .counter .num{font-variant-numeric:lining-nums}
+@media (max-width:600px){
+.mk-root .hero.hero-panels .hero-inner{padding-top:30px;padding-bottom:24px;gap:12px}
+.mk-root .hero.hero-panels::after{margin:10px}
+.mk-root .hero-panels .hero-ey{gap:2px}
+.mk-root .hero-panels .hero-ey .eyebrow,.mk-root .hero-panels .hero-cities{font-size:10.5px;line-height:1.55}
+.mk-root .hero.hero-panels h1{font-size:34px;line-height:1.04}
+.mk-root .hero.hero-panels .lead{font-size:15.5px;line-height:1.45}
+.mk-root .hero.hero-panels .actions .btn{min-height:44px;padding-block:9px}
+.mk-root .hero.hero-panels .rating{flex-direction:row;gap:10px;margin-top:2px}
+.mk-root .hero.hero-panels .rating .stars{font-size:16px;letter-spacing:3px;margin-right:0}
+.mk-root .hero.hero-panels .hero-press{margin-top:2px;padding-top:12px;gap:4px 16px}
+.mk-root .hero-panels .hero-press .hp-logo{font-size:15px;line-height:1.4}
+.mk-root .hero-panels .hp-x{display:none}
+.mk-root .hero-panels .hp-p2 figcaption,.mk-root .hero-panels .hp-p3 figcaption{display:none}
+}

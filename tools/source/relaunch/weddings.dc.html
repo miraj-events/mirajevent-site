@@ -498,25 +498,42 @@ body{margin:0}
 /* the strip's second photo, the two coordinators on headsets, at 16:10: both faces whole */
 .mk-root #main .photo-strip figure:nth-child(2) img{object-position:50% 20%}
 }
-/* ===== Phone only (Dec 24): the tradition picker as one swipeable row, the weekend's events two by two =====
-   His comment on the phone board: too long for a phone scroll, restructure it on the phone only. The five traditions
-   were five rows of buttons and the events a column of four. Set in the page at 5:56 pm and re-set by this session
-   (round 22) after a 390 px render: the row runs to the right edge of the screen and no further, so the page does not
-   scroll sideways; each event sits under a short gold rule, so a long name keeps to one line. Nothing here applies
-   on a desktop. */
+/* ===== Round 25 (Dec 25). The tradition picker is gone (Tariq: "looks messy and too much"); one line under
+   "What we specialize in" says what it said. On a phone the package cards are tighter, so more of the three show on
+   one screen, and the three ways to reach us sit on one even row (the address reads "Email us" there). The cover is
+   tightened the way Home's is, so the first photos under it show on arrival: smaller gaps and type, the two buttons
+   and the rating each on one row, the four press names on one row. The phone rules do not apply on a desktop. ===== */
+.mk-root #main .spec-lead{margin:8px 0 4px;max-width:none;font-size:18px;line-height:27px;color:var(--fg-2)}
+#inquire .wc-ways .wc-short{display:none}
+/* the numbers use the typeface's lining figures: in its old-style figures "10+" reads as "IO+" */
+.mk-root .proof .counter .num{font-variant-numeric:lining-nums}
 @media (max-width:600px){
-.mk-root #weekend.spec-wk{gap:12px}
-.mk-root #weekend.spec-wk .stack{gap:6px}
-.mk-root #weekend.spec-wk .h2{font-size:26px;line-height:1.12}
-.mk-root #weekend.spec-wk .lead{font-size:15px;line-height:1.45}
-.mk-root #weekend .chips{flex-wrap:nowrap;gap:8px;margin:0 -16px 16px 0;padding:0 16px 0 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
-.mk-root #weekend .chips::-webkit-scrollbar{display:none}
-.mk-root #weekend .chip{flex:none;white-space:nowrap;scroll-snap-align:start}
-.mk-root #weekend .wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
-.mk-root #weekend .wk li{min-width:0;margin:0;padding:12px 0 0;border-left:0;border-top:1px solid var(--gold)}
-.mk-root #weekend .wk li::before{left:0;top:-4px}
-.mk-root #weekend .wk strong{margin-top:2px;font-size:22px;line-height:1.12}
-.mk-root #weekend .wk-more{margin-top:10px}
+.mk-root #packages .pk3{gap:10px}
+.mk-root #packages .pk3 li{padding:18px 18px 20px;gap:7px}
+.mk-root #packages .pk3 .pk-ic{width:40px;height:40px}
+.mk-root #packages .pk3 .pk-ic svg{width:20px;height:20px}
+.mk-root #packages .pk3 h3{font-size:24px}
+.mk-root #packages .pk3 h3::after{margin-top:8px}
+.mk-root #packages .pk3 p.pk-key{font-size:20px;line-height:1.15}
+.mk-root #packages .pk3 p:not(.pk-key){font-size:15px;line-height:1.45}
+.mk-root #main .spec-lead{margin:6px 0 2px;font-size:15.5px;line-height:22px}
+.mk-root #inquire .wc-ways{flex-wrap:nowrap;justify-content:space-between;gap:0 10px;margin:2px 0 4px}
+.mk-root #inquire .wc-ways a{white-space:nowrap;font-size:14.5px}
+.mk-root #inquire .wc-ways .wc-long{display:none}
+.mk-root #inquire .wc-ways .wc-short{display:inline}
+.mk-root .hero.hero-people .hero-inner{padding-top:30px;padding-bottom:24px;gap:12px}
+.mk-root .hero-people .hp-centre::before{inset:10px}
+.mk-root .hero-people .hero-ey{gap:2px}
+.mk-root .hero-people .hero-ey .eyebrow,.mk-root .hero-people .hero-cities{font-size:10.5px;line-height:1.55}
+.mk-root .hero.hero-people h1{font-size:34px;line-height:1.04}
+.mk-root .hero.hero-people .lead{font-size:15.5px;line-height:1.45}
+.mk-root .hero.hero-people .actions{flex-wrap:nowrap;gap:10px}
+.mk-root .hero.hero-people .actions .btn{flex:1 1 auto;min-width:0;min-height:44px;padding:9px 12px;letter-spacing:1.6px;white-space:nowrap}
+.mk-root .hero.hero-people .rating{flex-direction:row;gap:10px;margin-top:2px}
+.mk-root .hero.hero-people .rating .stars{font-size:16px;letter-spacing:3px;margin-right:0}
+.mk-root .hero.hero-people .hero-press{margin-top:2px;padding-top:12px;gap:4px 16px}
+.mk-root .hero-people .hero-press .hp-logo{font-size:15px;line-height:1.4}
+.mk-root .hero-people .hp-x{display:none}
 }
 </style>
 </helmet>
@@ -549,7 +566,7 @@ body{margin:0}
 <p class="lead">Wedding planning, design and day‑of coordination for multicultural, multi‑event weddings.</p>
 <div class="actions"><a class="btn btn-gold" href="#inquire">Check availability</a><a class="btn btn-ivory" href="#packages">Our packages</a></div>
 <a aria-label="4.9 on Google. Read our reviews" class="rating" href="#reviews"><span aria-hidden="true" class="stars">★★★★★</span><span aria-hidden="true" class="r-txt"><strong>4.9</strong> on Google</span></a>
-<div aria-label="As featured in" class="hero-press" role="group"><span class="hp-lbl">As featured in</span><a class="hp-logo" href="https://www.bloomberg.com/news/articles/2025-04-16/stock-market-drop-has-couples-cutting-wedding-costs" rel="noopener" target="_blank">Bloomberg<span class="sr-only"> (opens in a new tab)</span></a><a class="hp-logo" href="https://voyagemichigan.com/interview/meet-mehreen-buksh-of-miraj-events" rel="noopener" target="_blank">Voyage Michigan<span class="sr-only"> (opens in a new tab)</span></a><a class="hp-logo" href="https://www.peerspace.com/resources/wedding-planners-in-detroit/" rel="noopener" target="_blank">Peerspace · #2 in Detroit<span class="sr-only"> (opens in a new tab)</span></a><a class="hp-logo" href="https://www.theknot.com/marketplace/miraj-events-llc-sterling-heights-mi-2089876" rel="noopener" target="_blank">The Knot<span class="sr-only"> (opens in a new tab)</span></a></div>
+<div aria-label="As featured in" class="hero-press" role="group"><span class="hp-lbl">As featured in</span><a class="hp-logo" href="https://www.bloomberg.com/news/articles/2025-04-16/stock-market-drop-has-couples-cutting-wedding-costs" rel="noopener" target="_blank">Bloomberg<span class="sr-only"> (opens in a new tab)</span></a><a class="hp-logo" href="https://voyagemichigan.com/interview/meet-mehreen-buksh-of-miraj-events" rel="noopener" target="_blank">Voyage Michigan<span class="sr-only"> (opens in a new tab)</span></a><a class="hp-logo" href="https://www.peerspace.com/resources/wedding-planners-in-detroit/" rel="noopener" target="_blank">Peerspace<span class="hp-x"> · #2 in Detroit</span><span class="sr-only"> (opens in a new tab)</span></a><a class="hp-logo" href="https://www.theknot.com/marketplace/miraj-events-llc-sterling-heights-mi-2089876" rel="noopener" target="_blank">The Knot<span class="sr-only"> (opens in a new tab)</span></a></div>
 </div>
 </div>
 <div class="band rule-top" id="packages"><div class="wrap">
@@ -562,28 +579,8 @@ body{margin:0}
 <a class="btn btn-gold" href="#inquire">Check availability<span aria-hidden="true"> →</span></a>
 </div>
 </div></div>
-<div class="band band-white rule-top"><div class="wrap"><div class="pk-head reveal"><h2 class="h2" style="font-size:clamp(28px,3.4vw,42px)">What we specialize in</h2></div><div class="photo-strip has-desc reveal"><figure><img alt="Wedding guests raising their glasses along a candlelit dinner table in a wood-paneled room" height="1040" src="/_blob/b29dcbdd601c9993022b1376db13e96d" width="780"/><figcaption><strong>Design direction</strong></figcaption></figure><figure><img alt="Two Miraj coordinators wearing headsets, smiling, in a ballroom set for a reception" decoding="async" loading="lazy" height="1792" src="/_blob/bb675a7608df321052711adb465bd25d" width="1344"/><figcaption><strong>Reception management</strong></figcaption></figure><figure><img alt="A printed wedding program on a place setting, with candles and a pink rose behind it" decoding="async" loading="lazy" height="1040" src="/_blob/6e80e923692675f9f4d10ed963a18d3e" style="object-position:50% 100%" width="780"/><figcaption><strong>Focus on details</strong></figcaption></figure></div></div>
-<div class="wrap two-col spec-wk" id="weekend" style="align-items:start">
-<div class="stack reveal">
-<h2 class="h2">Multi-day and multicultural weddings</h2>
-<p class="lead">Every event on one schedule. Pick a tradition to see a typical weekend.</p>
+<div class="band band-white rule-top"><div class="wrap"><div class="pk-head reveal"><h2 class="h2" style="font-size:clamp(28px,3.4vw,42px)">What we specialize in</h2><p class="spec-lead">Multicultural, multi‑event weddings: South Asian, Arab, Chaldean, West African, Caribbean and interfaith.</p></div><div class="photo-strip has-desc reveal"><figure><img alt="Wedding guests raising their glasses along a candlelit dinner table in a wood-paneled room" height="1040" src="/_blob/b29dcbdd601c9993022b1376db13e96d" width="780"/><figcaption><strong>Design direction</strong></figcaption></figure><figure><img alt="Two Miraj coordinators wearing headsets, smiling, in a ballroom set for a reception" decoding="async" loading="lazy" height="1792" src="/_blob/bb675a7608df321052711adb465bd25d" width="1344"/><figcaption><strong>Reception management</strong></figcaption></figure><figure><img alt="A printed wedding program on a place setting, with candles and a pink rose behind it" decoding="async" loading="lazy" height="1040" src="/_blob/6e80e923692675f9f4d10ed963a18d3e" style="object-position:50% 100%" width="780"/><figcaption><strong>Focus on details</strong></figcaption></figure></div></div>
 </div>
-<div class="weekend reveal">
-<div aria-label="Choose a tradition" class="chips" role="group">
-<button aria-pressed="true" class="chip" data-w="0" type="button">South Asian · Muslim</button>
-<button aria-pressed="false" class="chip" data-w="1" type="button">South Asian · Hindu, Sikh, Jain</button>
-<button aria-pressed="false" class="chip" data-w="2" type="button">Arab and Chaldean</button>
-<button aria-pressed="false" class="chip" data-w="3" type="button">West African and Caribbean</button>
-<button aria-pressed="false" class="chip" data-w="4" type="button">Interfaith and fusion</button>
-</div>
-<ol class="wk" data-w="0" id="wk-0"><li><span aria-hidden="true" class="n">01</span><strong>Mehndi</strong></li><li><span aria-hidden="true" class="n">02</span><strong>Nikkah</strong></li><li><span aria-hidden="true" class="n">03</span><strong>Baraat and Shaadi</strong></li><li><span aria-hidden="true" class="n">04</span><strong>Valima</strong></li></ol>
-
-
-
-
-<p class="wk-more"><a class="textlink" href="#inquire">Don't see your tradition? Tell us<span aria-hidden="true"> →</span></a></p>
-</div>
-</div></div>
 <div class="band band-dark proof"><div class="wrap">
 <h2 class="proof-title">Check out our <em>Google reviews</em></h2>
 <div class="counters">
@@ -596,7 +593,7 @@ body{margin:0}
 </div></div>
 <div class="band inq2 inq2-slim wc-band" id="inquire"><div class="wrap inq2-grid wc-grid">
 <figure class="wc-photo reveal"><img alt="Two Miraj coordinators standing together in the arched hall of a wedding venue" decoding="async" loading="lazy" height="960" src="/_blob/dc5b1e28ff54375391d91cddfc109c9c" width="720"/></figure>
-<div class="inq2-head wc-text reveal"><h2 class="h2">Contact <em>us</em></h2><p class="lead">Tell us about your wedding and we’ll set up a call.</p><ul class="wc-ways"><li><a href="tel:+15865040207">Call (586) 504-0207</a></li><li><a href="sms:+15865040207">Text us</a></li><li><a href="mailto:admin@mirajevent.com">admin@mirajevent.com</a></li></ul></div>
+<div class="inq2-head wc-text reveal"><h2 class="h2">Contact <em>us</em></h2><p class="lead">Tell us about your wedding and we’ll set up a call.</p><ul class="wc-ways"><li><a href="tel:+15865040207">Call (586) 504-0207</a></li><li><a href="sms:+15865040207">Text us</a></li><li><a href="mailto:admin@mirajevent.com"><span class="wc-long">admin@mirajevent.com</span><span class="wc-short">Email us</span></a></li></ul></div>
 <div class="card reveal">
 <form class="form js-inquiry" id="homeForm"><div class="fstep" data-fstep="1">
 <div class="form-meta"><span>Step 1 of 2</span><span>We reply within hours</span></div><p class="req-note">Fields marked * are required</p>
@@ -610,7 +607,7 @@ body{margin:0}
 </div></form>
 </div>
 </div></div>
-</main><footer class="f3-wrap"><div class="wrap f3"><div class="f3-brand"><a aria-label="Miraj Events home" class="lockup" href="HomePeople.dc.html"><img alt="Miraj Events monogram" class="lk-logo" height="75" src="/_blob/dfe259f16b1864980092c916ce0471bc" width="110"/><span class="lk-name">MIRAJ EVENTS</span></a><p class="f3-tag tagline"><span>Vision Without Limits.</span> <span>Execution Without Compromise.</span></p><p class="f3-area">Serving Detroit, Sterling Heights, Troy, Rochester Hills, Bloomfield Hills, Novi, Farmington Hills, Dearborn and Ann Arbor across Oakland, Macomb, Wayne and Washtenaw counties, plus Toledo and Chicago.</p></div><nav aria-label="Footer" class="f3-nav"><div class="f3-row"><a href="#main">Weddings</a><a href="GalasPeople.dc.html">Corporate &amp; Galas</a><a href="https://www.mirajevent.com/about">About</a><a href="ContactPeople.dc.html">Contact</a></div><div class="f3-row f3-soc"><a href="https://www.instagram.com/miraj.events/" rel="noopener" target="_blank">Instagram<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.facebook.com/p/Miraj-Events-61559780220825/" rel="noopener" target="_blank">Facebook<span class="sr-only"> (opens in a new tab)</span></a></div></nav><div class="f3-reach"><a href="tel:+15865040207">(586) 504-0207</a><a href="mailto:admin@mirajevent.com">admin@mirajevent.com</a></div><div class="f3-legal"><span>© <span id="yr">2026</span> Miraj Events, LLC<span class="f3-loc"> · Metro Detroit, Michigan</span></span><span class="f3-small"><a href="https://www.mirajevent.com/privacy">Privacy</a><a href="https://www.mirajevent.com/accessibility">Accessibility</a></span></div></div></footer>
+</main><footer class="f3-wrap"><div class="wrap f3"><div class="f3-brand"><a aria-label="Miraj Events home" class="lockup" href="HomePeople.dc.html"><img alt="Miraj Events monogram" class="lk-logo" height="75" src="/_blob/dfe259f16b1864980092c916ce0471bc" width="110"/><span class="lk-name">MIRAJ EVENTS</span></a><p class="f3-tag tagline"><span>Vision Without Limits.</span> <span>Execution Without Compromise.</span></p><p class="f3-area">Serving Metro Detroit, Toledo and Chicago.</p></div><nav aria-label="Footer" class="f3-nav"><div class="f3-row"><a href="#main">Weddings</a><a href="GalasPeople.dc.html">Corporate &amp; Galas</a><a href="https://www.mirajevent.com/about">About</a><a href="ContactPeople.dc.html">Contact</a></div><div class="f3-row f3-soc"><a href="https://www.instagram.com/miraj.events/" rel="noopener" target="_blank">Instagram<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.facebook.com/p/Miraj-Events-61559780220825/" rel="noopener" target="_blank">Facebook<span class="sr-only"> (opens in a new tab)</span></a></div></nav><div class="f3-reach"><a href="tel:+15865040207">(586) 504-0207</a><a href="mailto:admin@mirajevent.com">admin@mirajevent.com</a></div><div class="f3-legal"><span>© <span id="yr">2026</span> Miraj Events, LLC<span class="f3-loc"> · Metro Detroit, Michigan</span></span><span class="f3-small"><a href="https://www.mirajevent.com/privacy">Privacy</a><a href="https://www.mirajevent.com/accessibility">Accessibility</a></span></div></div></footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3459}}'>
