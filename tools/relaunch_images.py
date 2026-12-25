@@ -104,7 +104,9 @@ def main():
             for w in ws:
                 need.setdefault(a, {})[w] = max(need.get(a, {}).get(w, 0), w)   # a cover runs the width of the screen
 
-    # 3. the files: one sized for phones, one for everything larger (2 pixels per CSS pixel, never above the source)
+    # 3. the files. A browser takes the smallest file that covers the photo's slot times the screen's pixel density,
+    #    so each photo gets a short ladder of widths: what a phone needs at 2 and 3 pixels per CSS pixel, a tablet at 2,
+    #    a laptop at 1 and 2. Widths within 18% of a larger one are dropped; nothing is made larger than its source.
     files = {}
     for n in names:
         if n not in used or n not in full:
@@ -112,17 +114,18 @@ def main():
             if os.path.exists(dst):
                 os.remove(dst)       # no page draws it: it is not published
             continue
-        phone = max(need[n].get(390, 0), 0) * 2
-        large = min(full[n], max(need[n].get(w, 0) for w in (768, 1440, 1920)) * 2 or full[n])
-        large = max(large, min(full[n], phone))
-        ws = [large]
-        phone = int(-(-phone // 40) * 40)
-        if 0 < phone < 0.72 * large:
-            ws = [phone, large]
+        w = need[n]
+        raw = [w.get(390, 0) * 2, w.get(390, 0) * 3, w.get(768, 0) * 2, w.get(1440, 0), w.get(1440, 0) * 2, w.get(1920, 0), w.get(1920, 0) * 2]
+        wants = sorted({min(full[n], int(-(-v // 40) * 40)) for v in raw if v > 0}) or [full[n]]
+        ws = []
+        for v in reversed(wants):
+            if not ws or ws[-1] / v > 1.18:
+                ws.append(v)
+        ws = sorted(ws)
         files[n] = ws
         stem = n[:-5]
-        for w in ws:
-            webp(source[n], os.path.join(STATIC, 'assets__' + (n if w == large else '%s-%d.webp' % (stem, w))), w)
+        for v in ws:
+            webp(source[n], os.path.join(STATIC, 'assets__' + (n if v == max(ws) else '%s-%d.webp' % (stem, v))), v)
 
     # 4. the table the build reads
     pages = {}

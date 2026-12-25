@@ -16,117 +16,160 @@
  },
  "files": {
   "ph-c-ceremony.webp": [
-   800,
+   840,
+   1200,
    1500
   ],
   "ph-d-corp4.webp": [
    280,
+   400,
    880
   ],
   "ph-d-gala4.webp": [
    280,
+   400,
    880
   ],
   "ph-d-wed3.webp": [
    280,
+   400,
    880
   ],
   "ph-e-banquet2.webp": [
-   360,
-   750
+   400,
+   560,
+   760
   ],
   "ph-e-checkin2.webp": [
+   600,
    720
   ],
   "ph-e-conf2.webp": [
-   360,
+   400,
+   560,
    720
   ],
   "ph-e-gala24b.webp": [
+   600,
    720
   ],
   "ph-e-guitar.webp": [
-   360,
+   400,
+   560,
    720
   ],
   "ph-e-recept.webp": [
    360,
-   1134
+   600,
+   760,
+   1160
   ],
   "ph-e-ribbon2-lead.webp": [
+   600,
    720,
+   1160,
    1380
   ],
   "ph-gc-cover.webp": [
    800,
+   1200,
+   1440,
    1800
   ],
   "ph-k-gala3.webp": [
-   734
+   400,
+   480,
+   800
   ],
   "ph-k-opening3.webp": [
-   734
+   400,
+   480,
+   800
   ],
   "ph-k-team3.webp": [
-   734
+   400,
+   480,
+   800
   ],
   "ph-p-conf.webp": [
    400,
+   480,
+   600,
    720
   ],
   "ph-p-gala2.webp": [
    400,
+   480,
+   600,
    720
   ],
   "ph-p-opening.webp": [
    400,
+   480,
+   600,
    720
   ],
   "ph-p-windows.webp": [
    400,
+   480,
+   600,
    720
   ],
   "ph-s-program.webp": [
+   400,
    520,
-   744
+   780
   ],
   "ph-s-toast.webp": [
+   400,
    520,
-   744
+   780
   ],
   "ph-t-crew-wide.webp": [
    720,
+   1160,
+   1480,
    2200
   ],
   "ph-t-crew2.webp": [
+   640,
    800,
+   1240,
    1500
   ],
   "ph-t-headset2.webp": [
+   400,
    520,
-   744
+   800
   ],
   "ph-t-wrist.webp": [
+   240,
    360,
+   520,
    640
   ],
   "ph-w-cake.webp": [
-   400,
+   320,
+   440,
    600
   ],
   "ph-w-columns.webp": [
-   400,
+   320,
+   440,
    600
   ],
   "ph-w-dance.webp": [
-   400,
+   320,
+   440,
    600
   ],
   "ph-w-ready.webp": [
-   400,
+   320,
+   440,
    600
   ],
   "ph-wc-team.webp": [
+   480,
    720
   ]
  },
