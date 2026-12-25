@@ -30,6 +30,19 @@
   status = 301
   force = true
 
+# the retired pages were also reachable by their file names; nothing is known to link there, sent on to be safe (Dec 25)
+[[redirects]]
+  from = "/services.html"
+  to = "/weddings"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/design.html"
+  to = "/weddings"
+  status = 301
+  force = true
+
 # working address of the Corporate & Galas page while it was being designed
 [[redirects]]
   from = "/galas-corporate"

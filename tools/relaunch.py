@@ -27,8 +27,8 @@ PAGES = {
              'Detroit wedding and event planner. Full planning or day-of coordination for weddings, corporate events, '
              'grand openings, galas and fundraisers.'),
     'weddings': ('weddings.html', '/weddings', 'weddings', 'Detroit Wedding Planner | Miraj Events',
-                 'Detroit wedding planner for multicultural, multi-event weddings. Day-of coordination to full-service '
-                 'planning across Metro Detroit, Toledo and Chicago.'),
+                 'Detroit wedding planner for classic one-day weddings and multicultural, multi-event weekends. Day-of '
+                 'coordination to full planning across Metro Detroit.'),
     'corporate-galas': ('corporate-galas.html', '/corporate-galas', 'galas',
                         'Corporate Event & Gala Planning in Detroit | Miraj Events',
                         'Corporate event planning in Metro Detroit: grand openings, team events, conferences, galas and '

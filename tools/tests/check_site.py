@@ -348,6 +348,49 @@ async def browser_checks():
         items = await page.evaluate("() => [...document.querySelectorAll('#mobnav:not([hidden]) .mn-list a')].map(a => a.getAttribute('href'))")
         check(items == ['/', '/weddings', '/corporate-galas', '/about', '/contact'], 'the phone menu opens with the five pages', items)
         await ctx.close()
+
+        # 9. the four labels on the Home cover take a click (the two middle ones once sat under the headline block)
+        for width in (1440, 768):
+            ctx, page, outside, errors = await visitor(width)
+            await page.goto(live + '/')
+            reach = await page.evaluate("""async () => { const out = [];
+                for (const a of document.querySelectorAll('.hero-panels .hp-cell figcaption a')) {
+                    if (!a.getClientRects().length) { out.push([a.textContent, null]); continue; }      // not shown at this width
+                    // bring the label to the upper part of the window, clear of the "Check availability" button at the bottom
+                    scrollTo({top: Math.max(0, a.getBoundingClientRect().top + scrollY - 300), behavior: 'instant'});
+                    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+                    const r = a.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                    out.push([a.textContent, e === a]); }
+                return out; }""")
+            shown = [r for r in reach if r[1] is not None]
+            check(len(shown) == 4 and all(r[1] for r in shown), 'Home cover at %d px: all four photo labels take a click' % width, reach)
+            await ctx.close()
+
+        # 10. every address Google, Bing, the ads and the profiles know ends on a real page, with its ?utm and click ID
+        import http.client
+        import urllib.parse
+        known = {'/services': '/weddings', '/design': '/weddings', '/day-of-coordination': '/weddings', '/full-service-planning': '/weddings',
+                 '/partial-service-planning': '/weddings', '/services-overview': '/weddings', '/gallery': '/weddings',
+                 '/business': '/corporate-galas', '/contact-1': '/contact', '/get-in-touch': '/contact', '/bookings': '/contact',
+                 '/about-1': '/about', '/home': '/', '/other': '/', '/celebrations': '/', '/shop/bouquet': '/',
+                 '/services.html': '/weddings', '/design.html': '/weddings',
+                 '/': '/', '/weddings': '/weddings', '/corporate-galas': '/corporate-galas', '/contact': '/contact', '/about': '/about'}
+        lost = []
+        for frm, to in known.items():
+            cur, hops = frm + '?utm_source=check&gclid=TESTCLICK', 0
+            while hops < 4:
+                c = http.client.HTTPConnection('127.0.0.1', port)
+                c.request('GET', cur)
+                r = c.getresponse()
+                r.read()
+                c.close()
+                if r.status not in (301, 302):
+                    break
+                cur, hops = r.getheader('Location'), hops + 1
+            u = urllib.parse.urlsplit(cur)
+            if not (r.status == 200 and u.path == to and hops <= 1 and urllib.parse.parse_qs(u.query).get('gclid') == ['TESTCLICK']):
+                lost.append('%s -> %s (%s, %d hops)' % (frm, cur, r.status, hops))
+        check(not lost, 'the %d addresses search engines, ads and profiles know end on the right page in one step, click ID kept' % len(known), lost)
         await browser.close()
     srv.shutdown()
 
