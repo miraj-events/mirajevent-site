@@ -430,8 +430,8 @@
 .mk-root .ce-by::before,.mk-root .ce-by::after{content:"";width:56px;height:1px;background:var(--gold)}
 .mk-root .ce-tag{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(19px,1.7vw,23px);line-height:1.2;color:var(--fg-2)}
 @media (max-width:600px){.mk-root .ce-by{gap:12px;font-size:12px;letter-spacing:3.5px}.mk-root .ce-by::before,.mk-root .ce-by::after{width:28px}}
-/* ===== Round 25 (Dec 25). New numbers on the cover, and Grand Openings with fewer words (Tariq: "too wordy here"):
-   one short line for each side. The phone rules for that band are the ones set in the page on Dec 24, unchanged;
+/* ===== Round 25 (Dec 25). New numbers on the cover, and Grand Openings with fewer words: one short line for each
+   side. The phone rules for that band are the ones set in the page on Dec 24, unchanged;
    they sit with the other phone rules above and were on the phone board only until now. ===== */
 /* the numbers use the typeface's lining figures: in its old-style figures "10+" reads as "IO+" */
 .mk-root .ab3-stats dt{font-variant-numeric:lining-nums}
