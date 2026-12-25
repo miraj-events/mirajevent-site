@@ -94,7 +94,7 @@
   if(cta&&'IntersectionObserver' in window){
     var seen=[];
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var i=seen.indexOf(e.target); if(e.isIntersecting&&i<0){ seen.push(e.target); } else if(!e.isIntersecting&&i>-1){ seen.splice(i,1); } }); document.documentElement.classList.toggle('cta-off',seen.length>0); },{threshold:0});
-    $$('#inquire,#contact-form,footer').forEach(function(el){ io.observe(el); });
+    $$('#inquire,#proposal,#contact-form,footer').forEach(function(el){ io.observe(el); }); /* #proposal = the form band on Corporate & Galas (Dec 2026) */
   }
 
   /* ---------- internal device: confirm ?internal=1 / ?internal=0 once (no other UI) ---------- */

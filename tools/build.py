@@ -4,7 +4,7 @@
 Run:  python3 tools/build.py
 Output is committed (Netlify publishes /site as-is; no build step on Netlify).
 """
-import html, json, os, re, shutil, datetime
+import html, json, os, re, shutil, sys, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'tools', 'source', 'preview-v47.html')
@@ -259,10 +259,9 @@ def org_schema():
         "url": SITE + "/",
         "logo": SITE + "/assets/miraj-logo-512.png",
         "image": SITE + "/assets/og-image.png",
-        "description": "Full-service wedding planner and day-of coordinator for multicultural, multi-event weddings across Metro Detroit, Toledo and Chicago.",
+        "description": "Full-service wedding and event planner for weddings, corporate events, grand openings, galas and fundraisers across Metro Detroit, Toledo and Chicago.",
         "telephone": "+1-586-504-0207",
         "email": EMAIL,
-        "priceRange": "$1,975–$9,500+",
         "address": {"@type": "PostalAddress", "addressLocality": "Sterling Heights", "addressRegion": "MI", "postalCode": "48314", "addressCountry": "US"},
         "areaServed": [{"@type": "City", "name": c} for c in [c + ', MI' for c in AREA_CITIES_MI] + ["Toledo, OH", "Chicago, IL"]],
         "founder": {"@type": "Person", "name": "Mehreen Buksh"},
@@ -273,7 +272,8 @@ def org_schema():
         "subjectOf": [{"@type": "Article", "url": u, "publisher": {"@type": "Organization", "name": n.split(' · ')[0]}}
                       for n, u in PRESS],
         "knowsAbout": ["Wedding planning", "Day-of wedding coordination", "Multi-event wedding weekends",
-                       "South Asian weddings", "Arab and Chaldean weddings", "Interfaith weddings", "Event planning"],
+                       "South Asian weddings", "Arab and Chaldean weddings", "Interfaith weddings", "Event planning",
+                       "Corporate events", "Grand openings", "Galas and fundraisers"],
     }
 
 PACKAGES = [
@@ -304,7 +304,12 @@ def ld(obj):
 
 # ---------------------------------------------------------------- page chrome
 # Speed (Oct 25): start the hero photo download with the CSS instead of after it (LCP)
-HERO = {'home': 'hero', 'services': 'svc', 'about': 'about', 'design': 'dz-hero-v2'}  # dz-hero-v2 = colour-corrected (Oct 28)
+# Relaunch (Dec 2026): Home, Weddings, Corporate & Galas and Contact get their preload from tools/relaunch.py
+HERO = {'services': 'svc', 'about': 'about', 'design': 'dz-hero-v2'}  # dz-hero-v2 = colour-corrected (Oct 28)
+# Relaunch (Dec 2026): each new page has its own stylesheet, written by tools/relaunch.py from its design board
+PAGE_CSS = {'home': 'home', 'weddings': 'weddings', 'galas': 'corporate-galas', 'contact': 'contact'}
+def page_css(view):
+    return '\n<link rel="stylesheet" href="/assets/page-%s.css">' % PAGE_CSS[view] if view in PAGE_CSS else ''
 def hero_preload(view):
     k = HERO.get(view)
     if not k:
@@ -342,6 +347,7 @@ def head(title, desc, path, view, schema=(), noindex=False):
 <link rel="preload" href="/assets/font-dm-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/font-dm-400.woff2" as="font" type="font/woff2" crossorigin>
 {hero_preload(view)}<link rel="stylesheet" href="/assets/site.css?v={VERSION}">
+<link rel="stylesheet" href="/assets/chrome.css">{page_css(view)}
 <noscript><style>.fstep[hidden]{{display:flex!important;flex-direction:column;gap:18px}}[data-next],[data-back]{{display:none!important}}</style></noscript>
 <!-- Google tag (GA4 {GA4} + Google Ads {ADS}) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA4}"></script>
@@ -372,15 +378,16 @@ if(window.oaiq){{oaiq('init',{{pixelId:'{OAI_PIXEL}'}});}}
 </script>
 {META_HEAD}{''.join(ld(s) for s in schema)}
 </head>
-<body data-view="{view}">
+<body class="mk-root" data-view="{view}">
 <a class="skip" href="#main">Skip to content</a>
 '''
 
 # Day-of page removed (Tariq, Nov 6): /day-of-coordination 301s to /services (netlify.toml); Day-of lives on /services#day-of
+# Relaunch (Tariq, Dec 22-24): Weddings and Corporate & Galas replace Services and Design in every menu
 MENU_ITEMS = [('/', 'home', '01', 'Home', 'Welcome'),
-              ('/about', 'about', '02', 'About', 'Mehreen &amp; the team'),
-              ('/services', 'services', '03', 'Services', 'Packages &amp; pricing'),
-              ('/design', 'design', '04', 'Design', 'Mood boards &amp; floor plans'),
+              ('/weddings', 'weddings', '02', 'Weddings', 'Packages'),
+              ('/corporate-galas', 'galas', '03', 'Corporate &amp; Galas', 'Events for companies and organizations'),
+              ('/about', 'about', '04', 'About', 'Mehreen &amp; the team'),
               ('/contact', 'contact', '05', 'Contact Us', 'Start planning')]
 def header():
     h = between(src, '<header class="site-header">', '</header>')
@@ -390,6 +397,9 @@ def header():
     # Design page (Tariq, Oct 25): in the main nav after Services
     h, n = re.subn(r'(<a href="/services" data-nav="services">Services</a>)',
                    r'\1\n      <a href="/design" data-nav="design">Design</a>', h, count=1)
+    assert n == 1
+    h, n = re.subn(r'<a href="/about" data-nav="about">About</a>\s*<a href="/services" data-nav="services">Services</a>\s*<a href="/design" data-nav="design">Design</a>',
+                   '<a href="/weddings" data-nav="weddings">Weddings</a>\n      <a href="/corporate-galas" data-nav="galas">Corporate &amp; Galas</a>\n      <a href="/about" data-nav="about">About</a>', h)
     assert n == 1
     # Phone menu v2 (Tariq, Oct 25): compact serif items with gold numerals and gold hairlines + one slim CTA
     mob = ('<nav id="mobnav" class="mobnav" hidden aria-label="Mobile"><div class="wrap mobnav-in">'
@@ -410,14 +420,14 @@ def header():
 def footer(page):
     # Footer v3 (Tariq, Oct 26): graphite band with the gold monogram, a one-line sign-off, compact sentence-case links,
     # phone and email; left-aligned and tight on phones, three columns on desktop
-    nav = ''.join('<a href="%s">%s</a>' % (u, t) for u, t in [('/about', 'About'), ('/services', 'Services'),
-                                                               ('/design', 'Design'), ('/contact', 'Contact')])
+    nav = ''.join('<a href="%s">%s</a>' % (u, t) for u, t in [('/weddings', 'Weddings'), ('/corporate-galas', 'Corporate &amp; Galas'),
+                                                               ('/about', 'About'), ('/contact', 'Contact')])
     soc = ''.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (u, t) for u, t in [(IG, 'Instagram'), (FB, 'Facebook')])
     f = ('<div class="wrap f3">'
          '<div class="f3-brand">'
            '<a class="lockup" href="/" aria-label="Miraj Events home"><svg class="lk-logo" width="110" height="75" viewBox="0 0 2386 1632" role="img" aria-label="Miraj Events monogram">'
            '<use href="/assets/sprite.svg?v=%s#me-mark" width="2386" height="1632"/></svg><span class="lk-name">MIRAJ EVENTS</span></a>'
-           '<p class="f3-tag">Be a guest at your own celebration.</p>'
+           '<p class="f3-tag tagline"><span>Vision Without Limits.</span> <span>Execution Without Compromise.</span></p>'  # tagline (Tariq, Dec 24)
            '<p class="f3-area">%s</p>'  # areas served (Tariq, Oct 28)
          '</div>'
          '<nav class="f3-nav" aria-label="Footer"><div class="f3-row">%s</div><div class="f3-row f3-soc">%s</div></nav>'
@@ -426,7 +436,7 @@ def footer(page):
            '<span class="f3-small"><a href="/privacy">Privacy</a><a href="/accessibility">Accessibility</a></span></div>'
          '</div>') % (VERSION, AREA_LINE, nav, soc, TEL, PHONE, EMAIL, EMAIL, datetime.date.today().year)
     sticky = ('<aside class="sticky-wrap" aria-label="Quick contact"><a class="sticky-cta" href="%s">Check availability</a></aside>'
-              % ('#inquire' if page == 'home' else '/contact#contact-form'))
+              % {'home': '#inquire', 'weddings': '#inquire', 'galas': '#proposal'}.get(page, '/contact#contact-form'))
     return ('<footer class="f3-wrap">' + f + '</footer>\n' + sticky + '\n'
             '<script src="/assets/site.js?v=%s" defer></script>\n</body>\n</html>\n' % VERSION)
 
@@ -439,7 +449,7 @@ def nodate(h):
                   '<label for="h-date">Event date or season</label><input id="h-date" name="event_date" type="text" placeholder="e.g. June 2027" autocomplete="off">' + NODATE)
     return h
 
-CRUMBS = {'/services': 'Services', '/design': 'Design', '/about': 'About',
+CRUMBS = {'/services': 'Services', '/design': 'Design', '/about': 'About', '/weddings': 'Weddings', '/corporate-galas': 'Corporate & Galas',
           '/contact': 'Contact', '/privacy': 'Privacy Policy', '/accessibility': 'Accessibility'}
 def breadcrumbs(path):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -746,7 +756,7 @@ ab = (
       '<p class="eyebrow">About Miraj Events</p>'
       '<h1>An experienced lead planner, on <em>every</em> event.</h1>'
       '<p class="lead">Founded and led by Mehreen Buksh, Miraj Events plans, designs and runs weddings across Metro Detroit, Toledo and Chicago.</p>'
-      '<div class="actions"><a class="btn btn-gold" href="/contact#contact-form">Check your date</a><a class="btn btn-ivory" href="/services">Services &amp; pricing</a></div>'
+      '<div class="actions"><a class="btn btn-gold" href="/contact#contact-form">Check your date</a><a class="btn btn-ivory" href="/weddings#packages">Wedding packages</a></div>'
     '</div>'
     '<dl class="ab3-stats">'
       '<div><dt>50+</dt><dd>Multicultural, multi-event weddings in the past two years</dd></div>'
@@ -1015,7 +1025,7 @@ TY = ('<section class="ty"><div class="wrap ty-grid">'
       + TT_JS +
       '<div class="ty-body">' + STEPS +
         '<div class="ty-now"><p class="nx-k">Can&#8217;t wait?</p>' + QUICK + '</div>'
-        '<p class="ty-small"><a href="mailto:%s">%s</a><span aria-hidden="true"> · </span><a href="/design">See our design work</a></p>'
+        '<p class="ty-small"><a href="mailto:%s">%s</a><span aria-hidden="true"> · </span><a href="/">Back to the home page</a></p>'
       '</div>'
       '</div></section>') % (EMAIL, EMAIL)
 th, n = re.subn(r'<div class="wrap"><div class="thanks">.*?</div></div>', lambda m: TY, th, count=1, flags=re.S)
@@ -1085,7 +1095,7 @@ page('accessibility.html', 'Accessibility | Miraj Events', 'Accessibility statem
 nf = '''<section class="band"><div class="wrap"><div class="thanks">
 <p class="eyebrow">Page not found</p><h1 class="h1">This page has moved.</h1>
 <p class="lead">The page you were looking for isn't here, but everything you need is a click away.</p>
-<div class="actions"><a class="btn" href="/">Home</a><a class="btn btn-outline" href="/services">Services &amp; pricing</a><a class="btn btn-outline" href="/contact">Contact</a></div>
+<div class="actions"><a class="btn" href="/">Home</a><a class="btn btn-outline" href="/weddings">Weddings</a><a class="btn btn-outline" href="/corporate-galas">Corporate &amp; Galas</a><a class="btn btn-outline" href="/contact">Contact</a></div>
 </div></div></section>'''
 page('404.html', 'Page Not Found | Miraj Events', 'This page could not be found.', '/404', 'thanks', nf, noindex=True)
 
@@ -1107,9 +1117,17 @@ for f in os.listdir(os.path.join(ASSETS_SRC, 'static')):
     s = os.path.join(ASSETS_SRC, 'static', f)
     shutil.copy(s, os.path.join(OUT, f if not f.startswith('assets__') else os.path.join('assets', f[8:])))
 
+# ---------------------------------------------------------------- relaunch (Dec 2026)
+# Home, Weddings, Corporate & Galas and Contact are built from the approved design boards; Services and Design retire.
+# The pages written above for '/', '/contact', '/services' and '/design' are the source of the live form, reviews and
+# tradition lists that tools/relaunch.py carries into the new pages; it then replaces or removes them.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import relaunch
+relaunch.apply(globals())
+
 # sitemap + robots + llms
 today = datetime.date.today().isoformat()
-urls = [('/', '1.0'), ('/services', '0.9'), ('/design', '0.8'), ('/contact', '0.8'), ('/about', '0.7'), ('/privacy', '0.2'), ('/accessibility', '0.2')]
+urls = [('/', '1.0'), ('/weddings', '0.9'), ('/corporate-galas', '0.9'), ('/contact', '0.8'), ('/about', '0.7'), ('/privacy', '0.2'), ('/accessibility', '0.2')]
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (SITE, u if u != '/' else '/', today, p) for u, p in urls)
@@ -1128,7 +1146,8 @@ open(os.path.join(OUT, 'llms.txt'), 'w').write(llms)
 def _fhash(p):
     return hashlib.sha1(open(p, 'rb').read()).hexdigest()[:10]
 _AD = os.path.join(OUT, 'assets')
-_hashes = {n: _fhash(os.path.join(_AD, n)) for n in os.listdir(_AD) if n != 'site.css'}
+_css_names = sorted(n for n in os.listdir(_AD) if n.endswith('.css'))   # site.css + the relaunch stylesheets
+_hashes = {n: _fhash(os.path.join(_AD, n)) for n in os.listdir(_AD) if n not in _css_names}
 def _bust(text, rel_ok=False):
     # /assets/NAME[?v=old] anywhere (HTML attributes, srcset, inline script, JSON-LD, og:image) ...
     text = re.sub(r'/assets/([A-Za-z0-9_.-]+)(?:\?v=[0-9a-f]+)?',
@@ -1137,12 +1156,15 @@ def _bust(text, rel_ok=False):
         text = re.sub(r'url\((["\']?)([A-Za-z0-9_.-]+\.(?:woff2|webp|png|jpe?g|svg))(?:\?v=[0-9a-f]+)?\1\)',
                       lambda m: 'url(%s%s?v=%s%s)' % (m.group(1), m.group(2), _hashes[m.group(2)], m.group(1)) if m.group(2) in _hashes else m.group(0), text)
     return text
-_css_p = os.path.join(_AD, 'site.css')
-_css_out = _bust(open(_css_p, encoding='utf-8').read(), rel_ok=True)   # read fully before reopening for write
-assert len(_css_out) > 10000, 'site.css came out empty'
-open(_css_p, 'w', encoding='utf-8').write(_css_out)
-_hashes['site.css'] = _fhash(_css_p)
 _missing = set()
+for _n in _css_names:   # stylesheets name photos and fonts, never each other: stamp their contents first, then hash them
+    _css_p = os.path.join(_AD, _n)
+    _css_out = _bust(open(_css_p, encoding='utf-8').read(), rel_ok=True)   # read fully before reopening for write
+    assert len(_css_out) > (10000 if _n == 'site.css' else 300), '%s came out empty' % _n
+    _missing |= {m for m in re.findall(r'/assets/([A-Za-z0-9_.-]+)', _css_out) if m not in _hashes}
+    open(_css_p, 'w', encoding='utf-8').write(_css_out)
+for _n in _css_names:
+    _hashes[_n] = _fhash(os.path.join(_AD, _n))
 for _n in os.listdir(OUT):
     if _n.endswith('.html'):
         _p = os.path.join(OUT, _n)

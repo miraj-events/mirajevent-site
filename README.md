@@ -8,10 +8,14 @@ Static website for **Miraj Events, LLC**, hosted on Netlify. Netlify publishes t
 |---|---|
 | `site/` | The live website (generated; don't hand-edit) |
 | `tools/build.py` | Generates `site/` from the approved design + data |
-| `tools/source/preview-v47.html` | Approved design (preview v47, Oct 24 2026) |
+| `tools/source/preview-v47.html` | Approved design (preview v47, Oct 24 2026): About, Thank you, the forms, reviews and shared parts |
+| `tools/relaunch.py` | Relaunch (Dec 2026): builds Home, Weddings, Corporate & Galas and Contact from the design boards; called by `build.py` |
+| `tools/source/relaunch/` | The four approved design boards (`*.dc.html`, saved from the Design canvas Dec 24 2026), the photo sources (`photos/`) and the photo table (`images.json`) |
+| `tools/relaunch_images.py` | Makes the pages' WebP photos in the sizes they are drawn at, and writes `images.json` |
+| `tools/tests/` | Checks to run before every deploy (see Checks) |
 | `tools/data/reviews.json` | Google rating, review count, featured reviews |
 | `tools/assets/` | JS, extra CSS, privacy page, llms.txt, icons |
-| `netlify.toml` | 301 redirects for the old Squarespace URLs (and /day-of-coordination, removed Nov 6) + headers |
+| `netlify.toml` | 301 redirects for the old Squarespace URLs and for the pages retired since (/day-of-coordination Nov 6; /services and /design in the Dec 2026 relaunch) + headers |
 | `netlify/functions/submission-created.mjs` | Sends each inquiry to ChatGPT ads (OpenAI Conversions API) from the server; see Tracking |
 
 Regenerate after any change:
@@ -22,13 +26,35 @@ python3 tools/build.py
 
 ## Pages
 
-`/` · `/services` · `/design` · `/about` · `/contact` · `/thank-you` (noindex) · `/privacy` · `404`
+`/` · `/weddings` · `/corporate-galas` · `/about` · `/contact` · `/thank-you` (noindex) · `/privacy` · `/accessibility` · `404`
+
+`/services` and `/design` were retired in the Dec 2026 relaunch and redirect to `/weddings`. The site shows no prices.
+
+### How the four relaunch pages are built
+
+Each of Home, Weddings, Corporate & Galas and Contact has a design board in `tools/source/relaunch/`. A board is a drawing: its form has no wiring, its review carousel holds one review. `tools/relaunch.py` takes the board's layout, wording, photos and styles and puts the live parts back in from the pages `build.py` generates: the inquiry form with its hidden tracking fields, the six-review carousel, the tradition lists, the header, the footer and every tag in the `<head>`. If a board's form or reviews no longer match the live ones, the build stops with a message instead of guessing.
+
+- Change wording, layout or a photo on a page: replace its `.dc.html` with the newer board, run `python3 tools/relaunch_images.py` if a photo or the layout changed (it needs the photo's JPEG in `photos/` and its upload id in `photos.json`), then `python3 tools/build.py`.
+- Change the menu, footer, tags, forms or tracking: `tools/build.py` and `tools/assets/site.js`, as before.
+- Photos the pages no longer draw are not published, even if they are still in `photos/`.
+
+## Checks
+
+Run both before any deploy:
+
+```bash
+python3 tools/build.py
+python3 tools/tests/check_site.py     # links, redirects, tags, forms, conversions (needs Playwright + Chrome)
+python3 tools/tests/render.py /tmp/shots /:1440 /:390 /weddings:1440 /weddings:390    # pictures to look at
+```
+
+`check_site.py` opens the built pages as `www.mirajevent.com` against a local stand-in for Netlify (`tools/tests/serve.py`), with Google, OpenAI and Meta replaced by empty files, and sends a full inquiry from every form. It checks that one inquiry is posted with its source, click ID and Lead ID, that each conversion fires once on `/thank-you` and not on reload, that an unfinished step 1 is saved once, and that ads pointing at a retired address still land with their `?utm` and click ID. Nothing leaves the machine.
 
 ## Tracking (do not change IDs without updating Google Ads)
 
 - GA4 `G-PVV95TW26B` and Google Ads `AW-16694224609` load on every page.
 - The Google Ads **Form Fill** conversion (`AW-16694224609/zLObCLKztNAZEOHNtpg-`) fires on `/thank-you`, the same page and label as the Squarespace site.
-  - It fires once per submission, with a value set by the package chosen and a transaction ID.
+  - It fires once per submission, with a value and a transaction ID. Since the Dec 2026 relaunch no form asks for a package or a budget, so every inquiry carries the default value (1975); the table in `site.js` (`VALUES`, `leadValue`) is still there if a package field returns.
   - Enhanced conversions data (email/phone) is sent with it.
 - GA4 events: `generate_lead`, `form_start`, `phone_click`, `whatsapp_click`, `email_click`, `view_package`, `guide_request`, `ai_referral`.
 - Meta Pixel (`META_PIXEL` in `tools/build.py`; empty = off) loads on every page on the live domain only.
@@ -49,10 +75,10 @@ python3 tools/build.py
 
 | Form | Purpose |
 |---|---|
-| `inquiry` | Full inquiry (home + contact) |
+| `inquiry` | Inquiry: the two-step form on Home, Weddings and Corporate & Galas, and the one-step form on Contact |
 | `inquiry-start` | Step 1, sent only if the visitor doesn't finish (tab hidden/closed, or 15 min after Continue), so partial leads are kept |
-| `quick-inquiry` | Short "reach out to me" forms |
-| `guide-request` | Services-guide email request (not counted as a conversion) |
+| `quick-inquiry` | Short "reach out to me" forms (on Services until Dec 2026; no page uses it now, the definition stays registered) |
+| `guide-request` | Services-guide email request (on Services until Dec 2026; no page uses it now) |
 
 The form skeletons live in `site/netlify-forms.html` so Netlify registers them. Spam protection is a honeypot field plus Netlify's built-in filter.
 

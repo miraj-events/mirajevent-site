@@ -1,0 +1,14 @@
+/* From the phone board of Corporate & Galas (Tariq, Dec 24, 8:49 pm): the Grand Openings band with fewer words and
+   more air on a phone. The desktop board, which this page is built from, does not carry it yet. */
+@media (max-width:640px){
+/* Grand Openings on a phone: fewer words and more air. The second sentence is hidden (the two lines under it say the same), and the button runs the full width */
+.mk-root #main>#grand-openings.band{padding-block:48px}
+.mk-root .go2{row-gap:28px}
+.mk-root .go2-main{gap:16px}
+.mk-root .go2-main .lead{display:none}
+.mk-root .go2-big{font-size:22px;line-height:1.3}
+.mk-root .go2-who div{padding-block:20px}
+.mk-root .go2-who h3{margin-bottom:6px;font-size:23px}
+.mk-root .go2-who p{font-size:15px;line-height:1.6}
+.mk-root .go2-cta{justify-self:stretch;text-align:center}
+}
