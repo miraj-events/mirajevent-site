@@ -755,7 +755,7 @@ ab = (
     '<div class="ab3-copy">'
       '<p class="eyebrow">About Miraj Events</p>'
       '<h1>An experienced lead planner, on <em>every</em> event.</h1>'
-      '<p class="lead">Founded and led by Mehreen Buksh, Miraj Events plans, designs and runs weddings across Metro Detroit, Toledo and Chicago.</p>'
+      '<p class="lead">Founded and led by Mehreen Buksh, Miraj Events plans, designs and runs weddings across Metro Detroit, the Midwest and beyond.</p>'
       '<div class="actions"><a class="btn btn-gold" href="/contact#contact-form">Check your date</a><a class="btn btn-ivory" href="/weddings#packages">Wedding packages</a></div>'
     '</div>'
     '<dl class="ab3-stats">'

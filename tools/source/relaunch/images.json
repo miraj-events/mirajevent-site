@@ -41,6 +41,7 @@
    760
   ],
   "ph-e-checkin2.webp": [
+   360,
    600,
    720
   ],
@@ -50,6 +51,7 @@
    720
   ],
   "ph-e-gala24b.webp": [
+   360,
    600,
    720
   ],
@@ -78,8 +80,8 @@
   ],
   "ph-k-gala3.webp": [
    400,
-   480,
-   800
+   560,
+   760
   ],
   "ph-k-opening3.webp": [
    400,
@@ -88,8 +90,8 @@
   ],
   "ph-k-team3.webp": [
    400,
-   480,
-   800
+   560,
+   760
   ],
   "ph-p-conf.webp": [
    400,
@@ -187,7 +189,7 @@
    },
    "ph-e-checkin2.webp": {
     "first_screen": false,
-    "sizes": "(max-width:700px) 92vw, (max-width:1100px) 96vw, 567px"
+    "sizes": "(max-width:700px) 45vw, (max-width:1100px) 96vw, 567px"
    },
    "ph-e-conf2.webp": {
     "first_screen": false,
@@ -195,7 +197,7 @@
    },
    "ph-e-gala24b.webp": {
     "first_screen": false,
-    "sizes": "(max-width:700px) 92vw, (max-width:1100px) 96vw, 567px"
+    "sizes": "(max-width:700px) 45vw, (max-width:1100px) 96vw, 567px"
    },
    "ph-e-guitar.webp": {
     "first_screen": false,
@@ -216,15 +218,15 @@
    },
    "ph-k-gala3.webp": {
     "first_screen": false,
-    "sizes": "(max-width:700px) 92vw, (max-width:1100px) 31vw, 367px"
+    "sizes": "(max-width:700px) 45vw, (max-width:1100px) 31vw, 367px"
    },
    "ph-k-opening3.webp": {
-    "first_screen": false,
+    "first_screen": true,
     "sizes": "(max-width:700px) 92vw, (max-width:1100px) 31vw, 367px"
    },
    "ph-k-team3.webp": {
     "first_screen": false,
-    "sizes": "(max-width:700px) 92vw, (max-width:1100px) 31vw, 367px"
+    "sizes": "(max-width:700px) 45vw, (max-width:1100px) 31vw, 367px"
    }
   },
   "home": {
