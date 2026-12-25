@@ -491,6 +491,53 @@ body{margin:0}
 .mk-root .go2-who h3{margin-bottom:10px;font-size:clamp(32px,3vw,42px);color:var(--gold-light)}
 .mk-root .go2-who p{font-size:18px;color:var(--on-dark)}
 }
+/* ===== Round 29 (Dec 25, after launch). On a phone the page was a third longer than Weddings: a cover taller than the
+   screen, three cards and seven photos stacked one under another. It is now set as tightly as Weddings and Home.
+   Cover: smaller gaps and type, the headline on two lines, the two buttons on one row, the Grand Openings link on one
+   line, the four numbers on one row. Cards: one wide and two half-width. Photos: one wide and six tiles, two to a row.
+   The tagline under "Corporate Events" is not drawn here: the cover carries it a few lines above. Nothing else is
+   hidden. These rules apply up to 640 px only; tablet and desktop are unchanged. ===== */
+@media (max-width:640px){
+.mk-root .ab3-hero.ab3-wide::after{inset:10px}
+.mk-root .ab3-hero.ab3-wide .ab3-inner{padding:28px 24px 20px;gap:16px}
+.mk-root .ab3-wide .ab3-copy{gap:10px}
+.mk-root .ab3-wide .ab3-copy .eyebrow{font-size:10.5px;line-height:1.55}
+.mk-root .ab3-wide .ab3-copy h1{font-size:31px;line-height:1.05}
+.mk-root .ab3-wide .ab3-copy .lead{font-size:15px;line-height:1.45}
+.mk-root .ab3-wide .ab3-copy .actions{flex-wrap:nowrap;gap:8px;margin-top:4px}
+.mk-root .ab3-wide .ab3-copy .actions .btn{flex:1 1 auto;min-width:0;min-height:44px;padding:9px 8px;font-size:11px;letter-spacing:1px;white-space:nowrap}
+.mk-root .ab3-wide .ab3-more{margin:0;font-size:13.5px;line-height:1.45}
+.mk-root .ab3-wide .ab3-more .more-long{display:none}
+.mk-root .ab3-wide .ab3-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px;padding-top:14px}
+.mk-root .ab3-wide .ab3-stats dt{font-size:25px}
+.mk-root .ab3-wide .ab3-stats dd{margin-top:5px;font-size:10.5px;line-height:1.35}
+.mk-root #main>.ab3-hero+.band{padding-block:22px 24px}
+.mk-root #main .pk-head.ce-head{gap:8px;margin-bottom:14px}
+.mk-root .ce-title{font-size:30px!important;gap:6px}
+.mk-root .ce-tag{display:none}
+.mk-root .kinds.kinds2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mk-root .kinds2 .kind:first-child{grid-column:1/-1}
+.mk-root .kinds2 .kind .kind-pic{aspect-ratio:5/4;box-shadow:0 10px 24px rgba(43,42,38,.16)}
+.mk-root .kinds2 .kind:first-child .kind-pic{aspect-ratio:2/1}
+.mk-root .kinds2 .kind-pic figcaption{padding:40px 12px 10px}
+.mk-root .kinds2 .kind-pic h3{font-size:21px}
+.mk-root .kinds2 .kind:first-child .kind-pic h3{font-size:26px}
+.mk-root #main>#grand-openings.band{padding-block:28px 30px}
+.mk-root .go2{row-gap:16px}
+.mk-root .go2-main{gap:10px}
+.mk-root .go2-big{font-size:20px;line-height:1.25}
+.mk-root .go2-who div{padding-block:13px}
+.mk-root .go2-who h3{margin-bottom:4px;font-size:21px}
+.mk-root .go2-who p{font-size:14.5px;line-height:1.5;text-wrap:balance}
+.mk-root #main>#galas.band{padding-block:24px 26px}
+.mk-root .ev-head{gap:8px;margin-bottom:14px}
+.mk-root .ev-head .h2{font-size:27px;line-height:1.08}
+.mk-root .ev2{gap:8px}
+.mk-root .gala-band .ev2 .ev2-a{aspect-ratio:16/9}
+.mk-root .gala-band .ev2 .ev2-b,.mk-root .gala-band .ev2 .ev2-s,.mk-root .gala-band .ev2 .ev2-w,.mk-root .gala-band .ev2 .ev2-w:last-child{grid-column:span 1;aspect-ratio:4/3}
+.mk-root .gala-band .ev2 figcaption{padding:26px 10px 8px;font-size:9.5px;letter-spacing:1.4px;line-height:1.3}
+.mk-root .gala-band .ev2 .ev2-a figcaption{padding:34px 12px 10px;font-size:10.5px;letter-spacing:2px}
+}
 </style>
 </helmet>
 <div class="mk-root" data-theme="lightink" data-copy="min">
@@ -512,7 +559,7 @@ body{margin:0}
 </div>
 
 </header><main id="main">
-<section class="ab3-hero ab3-wide"><div aria-hidden="true" class="ab3-photo"><img alt="Conference guests at a buffet in a hall with tall windows and chandeliers" height="950" src="/_blob/c754be8ab20f08e78219acce97546504" width="1800"></div><div aria-hidden="true" class="ab3-shade"></div><div class="wrap ab3-inner"><div class="ab3-copy"><p class="eyebrow"><span class="tagline"><span>Vision Without Limits.</span> <span>Execution Without Compromise.</span></span></p><h1>Corporate <em>event planning</em> and management.</h1><p class="lead">We plan and manage grand openings, team events, galas and fundraisers across Metro Detroit, Toledo, Chicago and the Midwest. Full planning, or coordination on the day.</p><div class="actions"><a class="btn btn-gold" href="#proposal">Request a proposal</a><a class="btn btn-ivory" href="tel:+15865040207">Call (586) 504-0207</a></div><p class="ab3-more">Franchisor or franchisee? <a href="#grand-openings">See Grand Openings by Miraj Events</a></p></div><dl class="ab3-stats"><div><dt>10+</dt><dd>Corporate, nonprofit and private events</dd></div><div><dt>900+</dt><dd>Guests at our largest event</dd></div><div><dt>3</dt><dd>Years running events</dd></div><div><dt>4.9</dt><dd>Stars on Google</dd></div></dl></div></section>
+<section class="ab3-hero ab3-wide"><div aria-hidden="true" class="ab3-photo"><img alt="Conference guests at a buffet in a hall with tall windows and chandeliers" height="950" src="/_blob/c754be8ab20f08e78219acce97546504" width="1800"></div><div aria-hidden="true" class="ab3-shade"></div><div class="wrap ab3-inner"><div class="ab3-copy"><p class="eyebrow"><span class="tagline"><span>Vision Without Limits.</span> <span>Execution Without Compromise.</span></span></p><h1>Corporate <em>event planning</em> and management.</h1><p class="lead">We plan and manage grand openings, team events, galas and fundraisers across Metro Detroit, Toledo, Chicago and the Midwest. Full planning, or coordination on the day.</p><div class="actions"><a class="btn btn-gold" href="#proposal">Request a proposal</a><a class="btn btn-ivory" href="tel:+15865040207">Call (586) 504-0207</a></div><p class="ab3-more">Franchisor or franchisee? <a href="#grand-openings">See Grand Openings<span class="more-long"> by Miraj Events</span></a></p></div><dl class="ab3-stats"><div><dt>10+</dt><dd>Corporate, nonprofit and private events</dd></div><div><dt>900+</dt><dd>Guests at our largest event</dd></div><div><dt>3</dt><dd>Years running events</dd></div><div><dt>4.9</dt><dd>Stars on Google</dd></div></dl></div></section>
 <div class="band"><div class="wrap">
 <div class="pk-head ce-head reveal">
 <h2 class="h2 ce-title" style="font-size:clamp(32px,3.6vw,48px)">Corporate Events <span class="ce-by">by Miraj Events</span></h2>
