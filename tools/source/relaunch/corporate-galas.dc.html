@@ -430,6 +430,16 @@ body{margin:0}
    Third card, the banquet: the room and its screens, not only the chandelier */
 .mk-root .kinds2 .kind:nth-child(1) .kind-pic img{object-position:50% 38%}
 .mk-root .kinds2 .kind:nth-child(3) .kind-pic img{object-position:50% 75%}
+/* Grand Openings on a phone: fewer words and more air. The second sentence is hidden (the two lines under it say the same), and the button runs the full width */
+.mk-root #main>#grand-openings.band{padding-block:48px}
+.mk-root .go2{row-gap:28px}
+.mk-root .go2-main{gap:16px}
+.mk-root .go2-main .lead{display:none}
+.mk-root .go2-big{font-size:22px;line-height:1.3}
+.mk-root .go2-who div{padding-block:20px}
+.mk-root .go2-who h3{margin-bottom:6px;font-size:23px}
+.mk-root .go2-who p{font-size:15px;line-height:1.6}
+.mk-root .go2-cta{justify-self:stretch;text-align:center}
 }
 
 
@@ -440,22 +450,11 @@ body{margin:0}
 .mk-root .ce-by::before,.mk-root .ce-by::after{content:"";width:56px;height:1px;background:var(--gold)}
 .mk-root .ce-tag{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(19px,1.7vw,23px);line-height:1.2;color:var(--fg-2)}
 @media (max-width:600px){.mk-root .ce-by{gap:12px;font-size:12px;letter-spacing:3.5px}.mk-root .ce-by::before,.mk-root .ce-by::after{width:28px}}
-/* ===== Round 25 (Dec 25). Grand Openings with fewer words (Tariq: "too wordy here"): one short line for each side.
-   On a phone the band is tighter, the second sentence under the title is left off and the button runs the full width
-   (these phone rules began on the phone board on Dec 24). They do not apply on a desktop. ===== */
+/* ===== Round 25 (Dec 25). New numbers on the cover, and Grand Openings with fewer words (Tariq: "too wordy here"):
+   one short line for each side. The phone rules for that band are the ones set in the page on Dec 24, unchanged;
+   they sit with the other phone rules above and were on the phone board only until now. ===== */
 /* the numbers use the typeface's lining figures: in its old-style figures "10+" reads as "IO+" */
 .mk-root .ab3-stats dt{font-variant-numeric:lining-nums}
-@media (max-width:640px){
-.mk-root #main>#grand-openings.band{padding-block:36px}
-.mk-root .go2{row-gap:20px}
-.mk-root .go2-main{gap:12px}
-.mk-root .go2-main .lead{display:none}
-.mk-root .go2-big{font-size:21px;line-height:1.3}
-.mk-root .go2-who div{padding-block:14px}
-.mk-root .go2-who h3{margin-bottom:4px;font-size:22px}
-.mk-root .go2-who p{font-size:15px;line-height:1.5}
-.mk-root .go2-cta{justify-self:stretch;text-align:center}
-}
 </style>
 </helmet>
 <div class="mk-root" data-theme="lightink" data-copy="min">
@@ -533,7 +532,7 @@ body{margin:0}
 </main><footer class="f3-wrap"><div class="wrap f3"><div class="f3-brand"><a aria-label="Miraj Events home" class="lockup" href="HomePeople.dc.html"><img alt="Miraj Events monogram" class="lk-logo" height="75" src="/_blob/dfe259f16b1864980092c916ce0471bc" width="110"><span class="lk-name">MIRAJ EVENTS</span></a><p class="f3-tag tagline"><span>Vision Without Limits.</span> <span>Execution Without Compromise.</span></p><p class="f3-area">Serving Metro Detroit, Toledo and Chicago.</p></div><nav aria-label="Footer" class="f3-nav"><div class="f3-row"><a href="WeddingsPeople.dc.html">Weddings</a><a href="#main">Corporate &amp; Galas</a><a href="https://www.mirajevent.com/about">About</a><a href="ContactPeople.dc.html">Contact</a></div><div class="f3-row f3-soc"><a href="https://www.instagram.com/miraj.events/" rel="noopener" target="_blank">Instagram<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.facebook.com/p/Miraj-Events-61559780220825/" rel="noopener" target="_blank">Facebook<span class="sr-only"> (opens in a new tab)</span></a></div></nav><div class="f3-reach"><a href="tel:+15865040207">(586) 504-0207</a><a href="mailto:admin@mirajevent.com">admin@mirajevent.com</a></div><div class="f3-legal"><span>© <span id="yr">2026</span> Miraj Events, LLC<span class="f3-loc"> · Metro Detroit, Michigan</span></span><span class="f3-small"><a href="https://www.mirajevent.com/privacy">Privacy</a><a href="https://www.mirajevent.com/accessibility">Accessibility</a></span></div></div></footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3848}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3779}}'>
 class Component extends DCLogic {
 renderVals() { return {}; }
 }
