@@ -472,6 +472,13 @@ body{margin:0}
 .mk-root .proof .counter .num-word{font-size:.8em}
 /* Round 28 (Dec 25): the labels on the two middle cover photos sat under the headline block, so a click could not reach them. They now sit above it; nothing moves. */
 .mk-root .hero-panels .hp-p2 figcaption,.mk-root .hero-panels .hp-p3 figcaption{z-index:4}
+/* Round 29 (Dec 25): on the cover the tagline takes the place of the paragraph under the headline, set as the footer sets it.
+   It no longer sits over the headline, where the cities stay. On a phone each sentence has its own line. */
+.mk-root .hero .hero-tag{margin:0;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(24px,2.3vw,32px);line-height:1.2;color:#EDE8DF;text-align:center}
+@media (max-width:600px){
+.mk-root .hero .hero-tag{font-size:22px}
+.mk-root .hero .hero-tag>span{display:block}
+}
 </style>
 </helmet>
 <div class="mk-root" data-theme="lightink" data-copy="min">
@@ -498,9 +505,9 @@ body{margin:0}
 <figure class="hp-cell hp-p1"><a aria-hidden="true" class="hp-link" href="WeddingsPeople.dc.html" tabindex="-1"><img alt="Bride standing beside a seated groom in front of tall arched windows" height="1480" src="/_blob/634ee5aa09ead7189de27a3797885ba3" width="720"></a><figcaption><a href="WeddingsPeople.dc.html">Weddings</a></figcaption></figure><figure class="hp-cell hp-p2"><a aria-hidden="true" class="hp-link" href="GalasPeople.dc.html" tabindex="-1"><img alt="Fundraising banquet with guests at round tables under a chandelier, facing a stage with screens" height="1480" src="/_blob/07771d87a378ebb3df88bef919f89da7" width="720"></a><figcaption><a href="GalasPeople.dc.html">Galas &amp; fundraisers</a></figcaption></figure><figure class="hp-cell hp-p3"><a aria-hidden="true" class="hp-link" href="GalasPeople.dc.html" tabindex="-1"><img alt="Conference guests at a buffet in a hall with tall windows and chandeliers" height="1480" src="/_blob/94f09254fe7fa51503ffce14c8afada2" width="720"></a><figcaption><a href="GalasPeople.dc.html">Conferences</a></figcaption></figure><figure class="hp-cell hp-p4"><a aria-hidden="true" class="hp-link" href="GalasPeople.dc.html" tabindex="-1"><img alt="A man speaking into a microphone beside three guests inside a newly opened store" height="1480" src="/_blob/1aa9ab81888d0725ffc213caf5fd79a2" width="720"></a><figcaption><a href="GalasPeople.dc.html">Grand openings</a></figcaption></figure>
 
 <div class="wrap hero-inner">
-<div class="hero-ey"><p class="eyebrow"><span class="tagline"><span>Vision Without Limits.</span> <span>Execution Without Compromise.</span></span></p><p class="hero-cities">Detroit · Toledo · Chicago</p></div>
+<div class="hero-ey"><p class="hero-cities">Detroit · Toledo · Chicago</p></div>
 <h1>Your <em>full‑service</em> wedding and event planner.</h1>
-<p class="lead">Weddings, corporate events, grand openings, galas and fundraisers. Planning, design and vendors, all from one team.</p>
+<p class="hero-tag tagline"><span>Vision Without Limits.</span> <span>Execution Without Compromise.</span></p>
 <div class="actions"><a class="btn btn-gold" href="#inquire">Book a call</a><a class="btn btn-ivory" href="#plan">Our events</a></div>
 <a aria-label="4.9 on Google. Read our reviews" class="rating" href="#reviews"><span aria-hidden="true" class="stars">★★★★★</span><span aria-hidden="true" class="r-txt"><strong>4.9</strong> on Google</span></a>
 <div aria-label="As featured in" class="hero-press" role="group"><span class="hp-lbl">As featured in</span><a class="hp-logo" href="https://www.bloomberg.com/news/articles/2025-04-16/stock-market-drop-has-couples-cutting-wedding-costs" rel="noopener" target="_blank">Bloomberg<span class="sr-only"> (opens in a new tab)</span></a><a class="hp-logo" href="https://voyagemichigan.com/interview/meet-mehreen-buksh-of-miraj-events" rel="noopener" target="_blank">Voyage Michigan<span class="sr-only"> (opens in a new tab)</span></a><a class="hp-logo" href="https://www.peerspace.com/resources/wedding-planners-in-detroit/" rel="noopener" target="_blank">Peerspace<span class="hp-x"> · #2 in Detroit</span><span class="sr-only"> (opens in a new tab)</span></a><a class="hp-logo" href="https://www.theknot.com/marketplace/miraj-events-llc-sterling-heights-mi-2089876" rel="noopener" target="_blank">The Knot<span class="sr-only"> (opens in a new tab)</span></a></div>

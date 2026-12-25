@@ -457,3 +457,10 @@
 .mk-root .proof .counter .num-word{font-size:.8em}
 /* Round 28 (Dec 25): the labels on the two middle cover photos sat under the headline block, so a click could not reach them. They now sit above it; nothing moves. */
 .mk-root .hero-panels .hp-p2 figcaption,.mk-root .hero-panels .hp-p3 figcaption{z-index:4}
+/* Round 29 (Dec 25): on the cover the tagline takes the place of the paragraph under the headline, set as the footer sets it.
+   It no longer sits over the headline, where the cities stay. On a phone each sentence has its own line. */
+.mk-root .hero .hero-tag{margin:0;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(24px,2.3vw,32px);line-height:1.2;color:#EDE8DF;text-align:center}
+@media (max-width:600px){
+.mk-root .hero .hero-tag{font-size:22px}
+.mk-root .hero .hero-tag>span{display:block}
+}
