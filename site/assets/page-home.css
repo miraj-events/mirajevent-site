@@ -455,3 +455,5 @@
 }
 /* Round 27 (Dec 25): the fourth tile is a word, "Midwest", set a little smaller than the numbers so it fits its column */
 .mk-root .proof .counter .num-word{font-size:.8em}
+/* Round 28 (Dec 25): the labels on the two middle cover photos sat under the headline block, so a click could not reach them. They now sit above it; nothing moves. */
+.mk-root .hero-panels .hp-p2 figcaption,.mk-root .hero-panels .hp-p3 figcaption{z-index:4}

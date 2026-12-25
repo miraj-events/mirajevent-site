@@ -459,3 +459,15 @@
 .mk-root #proposal .card{padding:14px 14px 16px}
 .mk-root #proposal .form,.mk-root #proposal .fstep{gap:12px}
 }
+/* ===== Round 27 (Dec 25). Grand Openings on a desktop looked blank: larger type, and the two sides as panels that fill the band's height. Phones are unchanged. ===== */
+@media (min-width:901px){
+.mk-root .go2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;row-gap:26px}
+.mk-root .go2-main{gap:18px}
+.mk-root #grand-openings .go2-main .h2{font-size:clamp(42px,4.8vw,68px);line-height:1.02;letter-spacing:-.5px}
+.mk-root .go2-big{max-width:17em;font-size:clamp(27px,2.8vw,40px);line-height:1.18}
+.mk-root .go2-main .lead{font-size:19px;max-width:29em}
+.mk-root .go2-who{align-self:stretch;gap:16px}
+.mk-root .go2-who div{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 34px;background:var(--dark-2);border:1px solid var(--dark-rule)}
+.mk-root .go2-who h3{margin-bottom:10px;font-size:clamp(32px,3vw,42px);color:var(--gold-light)}
+.mk-root .go2-who p{font-size:18px;color:var(--on-dark)}
+}
