@@ -514,3 +514,7 @@
 .mk-root .hero-people .hero-press .hp-logo{font-size:15px;line-height:1.4}
 .mk-root .hero-people .hp-x{display:none}
 }
+/* ===== Round 26 (Dec 25). The photo above the form has no line drawn inside it: a thin gold line runs right around
+   it, as on the photos under "What we specialize in". ===== */
+.mk-root #inquire .wc-photo::after{content:none}
+.mk-root #inquire .wc-photo img{box-sizing:border-box;border:2px solid var(--gold)}

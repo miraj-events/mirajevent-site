@@ -435,3 +435,27 @@
    they sit with the other phone rules above and were on the phone board only until now. ===== */
 /* the numbers use the typeface's lining figures: in its old-style figures "10+" reads as "IO+" */
 .mk-root .ab3-stats dt{font-variant-numeric:lining-nums}
+/* ===== Round 26 (Dec 25). The three card titles read clearly on their photos: a deeper shade behind the words and
+   firmer type, larger on a laptop. On a phone the contact band is spaced like Home's and Weddings': a smaller
+   heading, even gaps, a tighter form card (the heading and the line under it carry inline sizes, hence !important).
+   The phone rules do not apply on a desktop. ===== */
+.mk-root .kinds2 .kind-pic figcaption{padding-top:72px;background:linear-gradient(180deg,rgba(22,23,25,0) 0%,rgba(22,23,25,.72) 48%,rgba(22,23,25,.95) 100%)}
+.mk-root .kinds2 .kind-pic h3{font-weight:500;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+@media (min-width:1001px){
+.mk-root .kinds2 .kind-pic figcaption{padding:96px 22px 18px}
+.mk-root .kinds2 .kind-pic h3{font-size:33px}
+}
+@media (max-width:640px){
+.mk-root .kinds2 .kind-pic figcaption{padding-top:56px}
+}
+@media (max-width:600px){
+.mk-root #proposal.band.inq2{padding-block:22px 24px}
+.mk-root #proposal .inq2-grid{gap:16px}
+.mk-root #proposal .inq2-head{gap:10px}
+.mk-root #proposal .inq2-head .h2{font-size:40px!important}
+.mk-root #proposal .inq2-head .h2+p{font-size:21px!important;line-height:1.2!important}
+.mk-root #proposal .inq2-head .lead{font-size:15px;line-height:1.45}
+.mk-root #proposal .inq2-head .lead+p{font-size:15px!important;line-height:1.45}
+.mk-root #proposal .card{padding:14px 14px 16px}
+.mk-root #proposal .form,.mk-root #proposal .fstep{gap:12px}
+}
