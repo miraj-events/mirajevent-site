@@ -395,7 +395,7 @@
 .mk-root .f3{padding-block:0;row-gap:14px}
 .mk-root .f3 .lk-logo{width:66px;height:auto}
 .mk-root .f3-tag{margin:6px 0 0;font-size:18px}
-.mk-root .f3-area{margin:6px 0 0;font-size:13px;line-height:1.5}
+.mk-root .f3-area{margin:6px 0 0;font-size:13px;line-height:1.5;text-wrap:balance}
 .mk-root .f3-legal{margin-top:4px;padding-top:12px}
 /* the form button, as on Home: solid gold */
 .mk-root #proposal .btn-block{min-height:58px;font-size:15px;font-weight:500;letter-spacing:2.4px;background:var(--gold-deep);border-color:var(--gold-deep);color:#fff}

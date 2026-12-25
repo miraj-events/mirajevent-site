@@ -330,7 +330,7 @@
 .mk-root .f3{padding-block:0;row-gap:14px}
 .mk-root .f3 .lk-logo{width:66px;height:auto}
 .mk-root .f3-tag{margin:6px 0 0;font-size:18px}
-.mk-root .f3-area{margin:6px 0 0;font-size:13px;line-height:1.5}
+.mk-root .f3-area{margin:6px 0 0;font-size:13px;line-height:1.5;text-wrap:balance}
 .mk-root .f3-legal{margin-top:4px;padding-top:12px}
 /* less bulky (Dec 24): the numbers and reviews band with less air, smaller numbers and a shorter review card */
 .mk-root .band.proof{padding-block:28px 30px}
@@ -453,3 +453,5 @@
 .mk-root .hero-panels .hp-x{display:none}
 .mk-root .hero-panels .hp-p2 figcaption,.mk-root .hero-panels .hp-p3 figcaption{display:none}
 }
+/* Round 27 (Dec 25): the fourth tile is a word, "Midwest", set a little smaller than the numbers so it fits its column */
+.mk-root .proof .counter .num-word{font-size:.8em}

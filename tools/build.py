@@ -243,11 +243,11 @@ def forms_definition():
 
 # ---------------------------------------------------------------- schema
 # Areas served (Tariq, Oct 28): the cities Google reads in the schema. Keep the list in step with the Google Business
-# Profile's service areas. The footer named each city until Dec 25, when Tariq asked for the short line every page
-# now shows; the schema still carries the full list.
+# Profile's service areas. The footer named each city until Dec 25, when Tariq asked for a short line; later that
+# morning Mehreen and Tariq added "the Midwest and beyond". The schema still carries the full list of cities.
 AREA_CITIES_MI = ['Detroit', 'Sterling Heights', 'Troy', 'Rochester Hills', 'Bloomfield Hills', 'Novi',
                   'Farmington Hills', 'Dearborn', 'Ann Arbor']
-AREA_LINE = 'Serving Metro Detroit, Toledo and Chicago.'
+AREA_LINE = 'Serving Metro Detroit, Toledo, Chicago, the Midwest and beyond.'
 
 def org_schema():
     return {
