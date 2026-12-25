@@ -518,3 +518,13 @@
 .mk-root .gala-band .ev2 figcaption{padding:26px 10px 8px;font-size:9.5px;letter-spacing:1.4px;line-height:1.3}
 .mk-root .gala-band .ev2 .ev2-a figcaption{padding:34px 12px 10px;font-size:10.5px;letter-spacing:2px}
 }
+/* ===== Round 30 (Dec 25, 12:41 pm). On a phone the cover is centred, as on Weddings and Home: the tagline, the
+   headline, the lead, the Grand Openings line and the four numbers. The lead says "across the nation" in place of
+   the three cities. Tablet and desktop keep the words on the left, with the photo showing beside them. ===== */
+@media (max-width:640px){
+.mk-root .ab3-wide .ab3-copy{align-items:center;max-width:none;text-align:center}
+.mk-root .ab3-wide .ab3-copy .lead{max-width:none;text-wrap:balance}
+.mk-root .ab3-wide .ab3-copy .actions{align-self:stretch;justify-content:center}
+.mk-root .ab3-wide .ab3-stats{text-align:center}
+.mk-root .ab3-wide .ab3-stats dd{margin-inline:auto}
+}

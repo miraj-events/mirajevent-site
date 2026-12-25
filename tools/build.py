@@ -307,7 +307,8 @@ def ld(obj):
 # Relaunch (Dec 2026): Home, Weddings, Corporate & Galas and Contact get their preload from tools/relaunch.py
 HERO = {'services': 'svc', 'about': 'about', 'design': 'dz-hero-v2'}  # dz-hero-v2 = colour-corrected (Oct 28)
 # Relaunch (Dec 2026): each new page has its own stylesheet, written by tools/relaunch.py from its design board
-PAGE_CSS = {'home': 'home', 'weddings': 'weddings', 'galas': 'corporate-galas', 'contact': 'contact'}
+# About has a small stylesheet of its own for phones (Dec 25, 2026): tools/assets/static/assets__page-about.css
+PAGE_CSS = {'home': 'home', 'weddings': 'weddings', 'galas': 'corporate-galas', 'contact': 'contact', 'about': 'about'}
 def page_css(view):
     return '\n<link rel="stylesheet" href="/assets/page-%s.css">' % PAGE_CSS[view] if view in PAGE_CSS else ''
 def hero_preload(view):

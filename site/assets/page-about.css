@@ -1,0 +1,63 @@
+/* About on a phone (Dec 25, 2026; Tariq: "do the slimming down from a scrolling perspective on the about us page too").
+   The page was 4,938 px long at 390 px, the longest on the site. It is set here as tightly as Weddings and
+   Corporate & Galas: a centred cover with smaller type and gaps, the two buttons on one row; the founder's portrait
+   beside her name instead of above it; the team photos with their captions on the photos; the press stories as short
+   rows; the closing band with its buttons on one row. Nothing is taken out of the page. These rules apply up to
+   640 px only; tablet and desktop are unchanged. */
+/* every width: the four numbers use the typeface's lining figures; in its old-style figures "1:100" reads as "I:IOO" */
+.mk-root .ab3-stats dt{font-variant-numeric:lining-nums}
+@media (max-width:640px){
+/* cover */
+.mk-root .ab3-hero::after{inset:10px}
+.mk-root .ab3-hero .ab3-inner{padding:28px 24px 20px;gap:16px}
+.mk-root .ab3-hero .ab3-copy{gap:10px;align-items:center;max-width:none;text-align:center}
+.mk-root .ab3-hero .ab3-copy .eyebrow{font-size:10.5px;line-height:1.55}
+.mk-root .ab3-hero .ab3-copy h1{font-size:31px;line-height:1.05;text-wrap:balance}
+.mk-root .ab3-hero .ab3-copy .lead{max-width:none;font-size:15px;line-height:1.45;text-wrap:balance}
+.mk-root .ab3-hero .ab3-copy .actions{align-self:stretch;flex-wrap:nowrap;justify-content:center;gap:8px;margin-top:4px}
+.mk-root .ab3-hero .ab3-copy .actions .btn{flex:1 1 auto;min-width:0;min-height:44px;padding:9px 8px;font-size:11px;letter-spacing:1px;white-space:nowrap}
+.mk-root .ab3-hero .ab3-stats{gap:12px 16px;padding-top:14px;text-align:center}
+.mk-root .ab3-hero .ab3-stats dt{font-size:26px}
+.mk-root .ab3-hero .ab3-stats dd{margin:4px auto 0;font-size:11.5px;line-height:1.35;max-width:15em}
+/* the founder: portrait beside her name, then the story */
+.mk-root .band.ab3-founder,.mk-root .band.ab3-team,.mk-root .band.ab3-press,.mk-root .band.ab-cta{padding-block:24px 26px}
+.mk-root .ab3-fgrid{gap:14px}
+.mk-root .ab3-founder .ab-portrait{max-width:none;flex-direction:row;align-items:center;gap:16px}
+.mk-root .ab3-founder .ab-ph{flex:0 0 140px;width:140px}
+.mk-root .ab3-founder .ab-ph::after{inset:7px}
+.mk-root .ab3-founder .ab-portrait figcaption{gap:4px}
+.mk-root .ab3-founder .ab-portrait figcaption strong{font-size:26px;line-height:1.1}
+.mk-root .ab3-story{gap:10px}
+.mk-root .ab3-story .h2{font-size:27px;line-height:1.08}
+.mk-root .ab3-story p:not(.eyebrow){font-size:15px;line-height:1.5}
+/* the team: captions on the photos, the two small photos square */
+.mk-root .ab3-team-head{gap:8px;margin-bottom:14px}
+.mk-root .ab3-team .h2{font-size:27px;line-height:1.08}
+.mk-root .ab3-team-head .lead{font-size:15px;line-height:1.5}
+.mk-root .ab3-team-sub{font-size:14px;line-height:1.45}
+.mk-root .ab3-strip{gap:8px}
+.mk-root .ab3-strip figure{position:relative;gap:0}
+.mk-root .ab3-strip figure img{aspect-ratio:1/1}
+.mk-root .ab3-strip figure.wide img{aspect-ratio:16/9}
+.mk-root .ab3-strip figcaption{position:absolute;left:1px;right:1px;bottom:1px;padding:26px 10px 8px;background:linear-gradient(180deg,rgba(22,23,25,0) 0%,rgba(22,23,25,.84) 100%);font-size:9.5px;letter-spacing:1.4px;line-height:1.3;color:#F8F5EE}
+/* press: each story a short row, the arrow at its right */
+.mk-root .ab3-press-head{gap:6px;margin-bottom:14px}
+.mk-root .ab3-press-head .h2{font-size:27px;line-height:1.08}
+.mk-root .ab3-press-head .lead{font-size:14.5px;line-height:1.45}
+.mk-root .press-grid{gap:8px}
+.mk-root .press-card,.mk-root .press-card.feat{position:relative;padding:12px 44px 12px 14px;gap:3px}
+.mk-root .press-card .pc-outlet{font-size:10.5px;letter-spacing:2px}
+.mk-root .press-card .pc-title,.mk-root .press-card.feat .pc-title{font-size:18px;line-height:1.2}
+.mk-root .press-card .pc-meta{margin-bottom:0;font-size:12px}
+.mk-root .press-card .pc-big{font-size:34px;line-height:1;margin:2px 0 0}
+.mk-root .press-card .pc-read{position:absolute;right:16px;top:50%;display:block;margin:-5px 0 0;padding:0;border:0!important;background:none!important;font-size:0;letter-spacing:0}
+.mk-root .press-card .pc-read span{display:none}
+.mk-root .press-card .pc-read::after{content:"";display:block;width:9px;height:9px;border-top:1.5px solid var(--gold-deep);border-right:1.5px solid var(--gold-deep)}
+.mk-root .press-card.feat .pc-read::after{border-color:#D9BC7A}
+/* closing band */
+.mk-root .ab-cta-in{gap:14px}
+.mk-root .ab-cta .h2{font-size:26px!important;line-height:1.1}
+.mk-root .ab-cta .lead{margin-top:6px;font-size:15px;line-height:1.45}
+.mk-root .ab-cta .actions{flex-wrap:nowrap;gap:8px;width:100%}
+.mk-root .ab-cta .actions .btn{flex:1 1 auto;min-width:0;min-height:44px;padding:9px 8px;font-size:11px;letter-spacing:1px;white-space:nowrap}
+}
