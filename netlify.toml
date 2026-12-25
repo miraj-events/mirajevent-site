@@ -13,6 +13,43 @@
   status = 301
   force = true
 
+# ---------- relaunch, Dec 2026: Services and Design retired ----------
+# Home is the front door; /weddings holds the wedding packages, /corporate-galas the company and nonprofit side.
+# The Google Ads sitelinks (Services & Pricing, Wedding Design, Day-of Coordination) and the ChatGPT ads still point at
+# /services, /design and /day-of-coordination: they land on /weddings with their ?utm / gclid string intact.
+# No #anchor in any target (see the note further down). Every older address below goes straight to its new page: no chains.
+[[redirects]]
+  from = "/services"
+  to = "/weddings"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/design"
+  to = "/weddings"
+  status = 301
+  force = true
+
+# the retired pages were also reachable by their file names; nothing is known to link there, sent on to be safe (Dec 25)
+[[redirects]]
+  from = "/services.html"
+  to = "/weddings"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/design.html"
+  to = "/weddings"
+  status = 301
+  force = true
+
+# working address of the Corporate & Galas page while it was being designed
+[[redirects]]
+  from = "/galas-corporate"
+  to = "/corporate-galas"
+  status = 301
+  force = true
+
 # ---------- 301s for every Squarespace URL (protects SEO + Google Ads links) ----------
 [[redirects]]
   from = "/home"
@@ -22,39 +59,39 @@
 
 [[redirects]]
   from = "/services-overview"
-  to = "/services"
+  to = "/weddings"
   status = 301
   force = true
 
-# no #anchor on these two: an ad URL has landed on /full-service-planning, and an anchor in the
+# no #anchor on these: an ad URL has landed on /full-service-planning, and an anchor in the
 # target risks Netlify putting the forwarded ?utm/gclid string after the # where trackers can't read it
 [[redirects]]
   from = "/partial-service-planning"
-  to = "/services"
+  to = "/weddings"
   status = 301
   force = true
 
 [[redirects]]
   from = "/full-service-planning"
-  to = "/services"
+  to = "/weddings"
   status = 301
   force = true
 
 [[redirects]]
   from = "/business"
-  to = "/services"
+  to = "/corporate-galas"
   status = 301
   force = true
 
 [[redirects]]
   from = "/celebrations"
-  to = "/services"
+  to = "/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/other"
-  to = "/services"
+  to = "/"
   status = 301
   force = true
 
@@ -64,10 +101,10 @@
   status = 301
   force = true
 
-# /gallery ranked for event photos: send it to the page that now shows them
+# /gallery ranked for event photos: the wedding photos are on /weddings since the relaunch (Dec 2026)
 [[redirects]]
   from = "/gallery"
-  to = "/design"
+  to = "/weddings"
   status = 301
   force = true
 
@@ -125,7 +162,7 @@
 
 [[redirects]]
   from = "/why-should-you-hire-a-wedding-planner-1"
-  to = "/services"
+  to = "/weddings"
   status = 301
   force = true
 
@@ -138,15 +175,15 @@
 # old spelling still linked from the Squarespace Home and Contact pages
 [[redirects]]
   from = "/servicesoverview"
-  to = "/services"
+  to = "/weddings"
   status = 301
   force = true
 
 # Day-of landing page removed (Tariq, Nov 6). Indexed URL, linked from the Oct 28 GBP post and the
-# ChatGPT Day-of ads: send it to Services (Day-of is the first package there). No #anchor, same reason as above.
+# ChatGPT Day-of ads: send it to Weddings (Day-of is the first package there). No #anchor, same reason as above.
 [[redirects]]
   from = "/day-of-coordination"
-  to = "/services"
+  to = "/weddings"
   status = 301
   force = true
 
